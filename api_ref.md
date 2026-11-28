@@ -2,6 +2,21 @@
 
 ## Table of Contents
 
+- **dll.rs**
+  - [struct `DllLoader`](#dllrs-DllLoader)
+  - [function `load`](#dllrs-load)
+  - [function `from_raw`](#dllrs-from_raw)
+  - [function `base`](#dllrs-base)
+  - [function `addr`](#dllrs-addr)
+  - [function `fn_at`](#dllrs-fn_at)
+- **game.rs**
+  - [struct `GameDll`](#gamers-GameDll)
+  - [function `get`](#gamers-get)
+  - [function `try_get`](#gamers-try_get)
+  - [function `dll_handle`](#gamers-dll_handle)
+  - [function `base`](#gamers-base)
+  - [function `addr`](#gamers-addr)
+  - [function `fn_at`](#gamers-fn_at)
 - **hf_api/actions.rs**
   - [function `heal`](#hf-apiactionsrs-heal)
   - [function `heal_limb`](#hf-apiactionsrs-heal_limb)
@@ -600,6 +615,252 @@
   - [function `ui_set`](#hf-uirs-ui_set)
   - [function `ui_on`](#hf-uirs-ui_on)
   - [function `ui_close`](#hf-uirs-ui_close)
+
+---
+
+## File: `dll.rs`
+
+### STRUCT: `DllLoader`
+
+**Documentation:**
+
+```
+Handle to store and call any DLL you want. Used for the game.dll wrapper.
+```
+
+**Signature:**
+
+```rust
+pub struct DllLoader
+```
+
+**Location:** `dll.rs:12`
+
+---
+
+### FUNCTION: `load`
+
+**Documentation:**
+
+```
+Resolve an already-loaded module by name, e.g. `Module::load("game.dll")`.
+Returns `None` if the DLL is not currently loaded.
+```
+
+**Signature:**
+
+```rust
+pub fn load(name: &str) -> Option<Self>
+```
+
+**Location:** `dll.rs:19`
+
+---
+
+### FUNCTION: `from_raw`
+
+**Documentation:**
+
+```
+Wrap a raw handle / base address obtained elsewhere
+(manual PEB walk, `LoadLibraryA`, a debugger, etc.).
+```
+
+**Signature:**
+
+```rust
+pub const fn from_raw(handle: usize) -> Self
+```
+
+**Location:** `dll.rs:29`
+
+---
+
+### FUNCTION: `base`
+
+**Documentation:**
+
+```
+The DLL's in-memory base address.
+```
+
+**Signature:**
+
+```rust
+pub const fn base(&self) -> usize
+```
+
+**Location:** `dll.rs:35`
+
+---
+
+### FUNCTION: `addr`
+
+**Documentation:**
+
+```
+Absolute address of an RVA inside this module.
+```
+
+**Signature:**
+
+```rust
+pub fn addr(&self, offset: usize) -> usize
+```
+
+**Location:** `dll.rs:41`
+
+---
+
+### FUNCTION: `fn_at`
+
+**Documentation:**
+
+```
+Return a typed function pointer for the function at `offset`.
+
+# Safety
+The caller must guarantee the following:
+- the function exists, at all
+- it has the exact function pattern it expects
+- they know what it returns (or doesn't) and they will handle it appropriately
+```
+
+**Signature:**
+
+```rust
+pub unsafe fn fn_at<F>(&self, offset: usize) -> F
+```
+
+**Location:** `dll.rs:53`
+
+---
+
+## File: `game.rs`
+
+### STRUCT: `GameDll`
+
+**Documentation:** *No documentation comments found.*
+
+**Signature:**
+
+```rust
+pub struct GameDll
+```
+
+**Location:** `game.rs:8`
+
+---
+
+### FUNCTION: `get`
+
+**Documentation:**
+
+```
+Gets the GameDll handle, since its a singleton. This one is a bit different than
+HellForgeApi, because it isn't guaranteed to be used. This is only for when you gotta call
+a raw game function.
+
+Panics only, and only if, game.dll somehow doesn't exist. Otherwise, it initializes the
+game.dll handle if it doesn't exist, or it returns one.
+```
+
+**Signature:**
+
+```rust
+pub fn get() -> Self
+```
+
+**Location:** `game.rs:19`
+
+---
+
+### FUNCTION: `try_get`
+
+**Documentation:**
+
+```
+Non-panicking variant, for startup probes or tests.
+```
+
+**Signature:**
+
+```rust
+pub fn try_get() -> Option<Self>
+```
+
+**Location:** `game.rs:25`
+
+---
+
+### FUNCTION: `dll_handle`
+
+**Documentation:**
+
+```
+Access the underlying generic `dll_handle` (useful for generic helpers).
+```
+
+**Signature:**
+
+```rust
+pub const fn dll_handle(&self) -> &DllLoader
+```
+
+**Location:** `game.rs:31`
+
+---
+
+### FUNCTION: `base`
+
+**Documentation:** *No documentation comments found.*
+
+**Signature:**
+
+```rust
+pub const fn base(&self) -> usize
+```
+
+**Location:** `game.rs:36`
+
+---
+
+### FUNCTION: `addr`
+
+**Documentation:**
+
+```
+Absolute address of an RVA inside `game.dll`.
+```
+
+**Signature:**
+
+```rust
+pub fn addr(&self, offset: usize) -> usize
+```
+
+**Location:** `game.rs:42`
+
+---
+
+### FUNCTION: `fn_at`
+
+**Documentation:**
+
+```
+Typed function pointer for the function at `offset`.
+
+# Safety
+Exact same as [DllLoader::fn_at]
+```
+
+**Signature:**
+
+```rust
+pub unsafe fn fn_at<F>(&self, offset: usize) -> F
+```
+
+**Location:** `game.rs:51`
 
 ---
 
