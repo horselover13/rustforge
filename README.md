@@ -135,7 +135,7 @@ pub fn call_bad_horrible_unsafe_shitty_functions() {
   let unrelated = DllLoader::load("shit.dll");
   let fn1 : func1 = game.fn_at(0x1234);
   let fn2 : func2 = game.fn_at(0xDEADBEEF);
-  let fn3 : func3 = unrelated.fn_at(0xCOFFEE);
+  let fn3 : func3 = unrelated.fn_at(0xC0FFEE);
   let fn4 : func4 = unrelated.fn_at(0x0000001);
 
   let horse = fn1();
