@@ -3,6 +3,7 @@ extern crate self as rustforge;
 
 pub use rustforge_macros::hf_entry;
 
+// HellForge API
 pub mod hf_api;
 pub mod hf_component;
 pub mod hf_customization;
@@ -13,3 +14,6 @@ pub mod hf_overlay;
 pub mod hf_ui;
 #[allow(warnings)]
 pub mod rust_ffi;
+
+pub mod dll;
+pub mod game;
