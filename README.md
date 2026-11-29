@@ -81,7 +81,6 @@ Then, you need to get Rust to use mingw as linker, and also, by default, compile
 
 ```toml
 [build]
-rustflags= ["-C", "link-args=-Wl,-rpath='$ORIGIN'/native/mod-sdk/"]
 target = "x86_64-pc-windows-gnu"
 
 [target.x86_64-pc-windows-gnu]
