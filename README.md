@@ -125,10 +125,10 @@ pub struct Horse {
   horse_id : usize
 }
 
-type func1  = unsafe extern "system" fn() -> *mut Horse;
-type func2  = unsafe extern "system" fn(*mut Horse) -> *mut Horse;
-type func3  = unsafe extern "system" fn(*mut Horse, f32) -> *mut Horse;
-type func4  = unsafe extern "system" fn(*const char) -> *mut Horse;
+type func1  = unsafe extern "C" fn() -> *mut Horse;
+type func2  = unsafe extern "C" fn(*mut Horse) -> *mut Horse;
+type func3  = unsafe extern "C" fn(*mut Horse, f32) -> *mut Horse;
+type func4  = unsafe extern "C" fn(*const char) -> *mut Horse;
 
 pub fn call_bad_horrible_unsafe_shitty_functions() {
   let game = GameDll::get();
@@ -138,9 +138,10 @@ pub fn call_bad_horrible_unsafe_shitty_functions() {
       let fn2 : func2 = game.fn_at(0xDEADBEEF);
       let fn3 : func3 = unrelated.fn_at(0xC0FFEE);
       let fn4 : func4 = unrelated.fn_at(0x0000001);
+
+      let horse = fn1();
   }
 
-  let horse = fn1();
 }
 ```
 
