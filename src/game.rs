@@ -48,7 +48,7 @@ impl GameDll {
     /// # Safety
     /// Exact same as [DllLoader::fn_at]
     #[inline]
-    pub unsafe fn fn_at<F>(&self, offset: usize) -> F {
+    pub unsafe fn fn_at<F>(&self, offset: usize) -> F { unsafe {
         self.dll_handle.fn_at(offset)
-    }
+    }}
 }
