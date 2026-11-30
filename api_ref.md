@@ -157,6 +157,128 @@
   - [function `component`](#hf-componentrs-component)
   - [function `component_mut`](#hf-componentrs-component_mut)
   - [function `shared_component`](#hf-componentrs-shared_component)
+- **hf_content.rs**
+  - [struct `Weapon`](#hf-contentrs-Weapon)
+  - [function `new`](#hf-contentrs-new)
+  - [function `designation`](#hf-contentrs-designation)
+  - [function `name`](#hf-contentrs-name)
+  - [function `description`](#hf-contentrs-description)
+  - [function `own_components`](#hf-contentrs-own_components)
+  - [function `projectile`](#hf-contentrs-projectile)
+  - [function `sound_from`](#hf-contentrs-sound_from)
+  - [function `own_all`](#hf-contentrs-own_all)
+  - [function `beam`](#hf-contentrs-beam)
+  - [function `arc`](#hf-contentrs-arc)
+  - [function `spray_damage`](#hf-contentrs-spray_damage)
+  - [struct `EntityPart`](#hf-contentrs-EntityPart)
+  - [function `new`](#hf-contentrs-new)
+  - [struct `Entity`](#hf-contentrs-Entity)
+  - [function `new`](#hf-contentrs-new)
+  - [function `unit`](#hf-contentrs-unit)
+  - [function `own_components`](#hf-contentrs-own_components)
+  - [function `behaviour`](#hf-contentrs-behaviour)
+  - [function `model_from`](#hf-contentrs-model_from)
+  - [function `own_all`](#hf-contentrs-own_all)
+  - [function `title`](#hf-contentrs-title)
+  - [function `designation`](#hf-contentrs-designation)
+  - [function `description`](#hf-contentrs-description)
+  - [function `parts`](#hf-contentrs-parts)
+  - [struct `Behaviour`](#hf-contentrs-Behaviour)
+  - [function `new`](#hf-contentrs-new)
+  - [function `hold_seconds`](#hf-contentrs-hold_seconds)
+  - [function `orbit_radius`](#hf-contentrs-orbit_radius)
+  - [function `orbit_height`](#hf-contentrs-orbit_height)
+  - [function `face_target`](#hf-contentrs-face_target)
+  - [function `burst_seconds`](#hf-contentrs-burst_seconds)
+  - [function `reserve_rounds`](#hf-contentrs-reserve_rounds)
+  - [function `aim_height`](#hf-contentrs-aim_height)
+  - [struct `Damage`](#hf-contentrs-Damage)
+  - [function `new`](#hf-contentrs-new)
+  - [function `scale`](#hf-contentrs-scale)
+  - [struct `Explosion`](#hf-contentrs-Explosion)
+  - [function `new`](#hf-contentrs-new)
+  - [function `damage`](#hf-contentrs-damage)
+  - [function `inner_radius`](#hf-contentrs-inner_radius)
+  - [function `outer_radius`](#hf-contentrs-outer_radius)
+  - [function `shockwave_radius`](#hf-contentrs-shockwave_radius)
+  - [function `arc`](#hf-contentrs-arc)
+  - [struct `Beam`](#hf-contentrs-Beam)
+  - [function `new`](#hf-contentrs-new)
+  - [function `damage`](#hf-contentrs-damage)
+  - [function `radius`](#hf-contentrs-radius)
+  - [function `length`](#hf-contentrs-length)
+  - [struct `Arc`](#hf-contentrs-Arc)
+  - [function `new`](#hf-contentrs-new)
+  - [function `damage`](#hf-contentrs-damage)
+  - [struct `StratagemCategory`](#hf-contentrs-StratagemCategory)
+  - [function `new`](#hf-contentrs-new)
+  - [function `sort_order`](#hf-contentrs-sort_order)
+  - [struct `EditorEntity`](#hf-contentrs-EditorEntity)
+  - [function `new`](#hf-contentrs-new)
+  - [struct `Stratagem`](#hf-contentrs-Stratagem)
+  - [function `new`](#hf-contentrs-new)
+  - [function `title`](#hf-contentrs-title)
+  - [function `description`](#hf-contentrs-description)
+  - [function `code`](#hf-contentrs-code)
+  - [function `icon`](#hf-contentrs-icon)
+  - [function `cooldown`](#hf-contentrs-cooldown)
+  - [function `uses`](#hf-contentrs-uses)
+  - [function `payload`](#hf-contentrs-payload)
+  - [function `package`](#hf-contentrs-package)
+  - [function `loads_item`](#hf-contentrs-loads_item)
+  - [function `category`](#hf-contentrs-category)
+  - [function `beam`](#hf-contentrs-beam)
+  - [function `flags`](#hf-contentrs-flags)
+  - [function `editor_like`](#hf-contentrs-editor_like)
+  - [function `editor_entities`](#hf-contentrs-editor_entities)
+  - [function `selection_category`](#hf-contentrs-selection_category)
+  - [function `selection_order`](#hf-contentrs-selection_order)
+  - [struct `Projectile`](#hf-contentrs-Projectile)
+  - [function `new`](#hf-contentrs-new)
+  - [function `damage`](#hf-contentrs-damage)
+  - [function `visual_from`](#hf-contentrs-visual_from)
+  - [function `spawn_effect`](#hf-contentrs-spawn_effect)
+  - [function `flight_effect`](#hf-contentrs-flight_effect)
+  - [function `impact_explosion`](#hf-contentrs-impact_explosion)
+  - [function `expiry_explosion`](#hf-contentrs-expiry_explosion)
+  - [struct `Difficulty`](#hf-contentrs-Difficulty)
+  - [function `new`](#hf-contentrs-new)
+  - [function `description`](#hf-contentrs-description)
+  - [function `encounter_points`](#hf-contentrs-encounter_points)
+  - [function `guardforce_points`](#hf-contentrs-guardforce_points)
+  - [function `spawner_cooldown`](#hf-contentrs-spawner_cooldown)
+  - [function `icon`](#hf-contentrs-icon)
+  - [function `map_scale`](#hf-contentrs-map_scale)
+  - [function `optional_objectives`](#hf-contentrs-optional_objectives)
+  - [function `major_objectives`](#hf-contentrs-major_objectives)
+  - [function `outpost_scale`](#hf-contentrs-outpost_scale)
+  - [function `mission_minutes`](#hf-contentrs-mission_minutes)
+  - [function `flags`](#hf-contentrs-flags)
+  - [function `patrol_frequency`](#hf-contentrs-patrol_frequency)
+  - [function `patrol_cap`](#hf-contentrs-patrol_cap)
+  - [function `mission_stratagem`](#hf-contentrs-mission_stratagem)
+  - [struct `Ability`](#hf-contentrs-Ability)
+  - [function `new`](#hf-contentrs-new)
+  - [function `base`](#hf-contentrs-base)
+  - [function `hold_seconds`](#hf-contentrs-hold_seconds)
+  - [function `start_event`](#hf-contentrs-start_event)
+  - [function `second_event`](#hf-contentrs-second_event)
+  - [function `final_event`](#hf-contentrs-final_event)
+  - [function `package`](#hf-contentrs-package)
+  - [function `flags`](#hf-contentrs-flags)
+  - [function `register`](#hf-contentrs-register)
+  - [function `register`](#hf-contentrs-register)
+  - [function `register`](#hf-contentrs-register)
+  - [function `register`](#hf-contentrs-register)
+  - [function `register`](#hf-contentrs-register)
+  - [function `register`](#hf-contentrs-register)
+  - [function `register`](#hf-contentrs-register)
+  - [function `register`](#hf-contentrs-register)
+  - [function `register`](#hf-contentrs-register)
+  - [function `register`](#hf-contentrs-register)
+  - [function `register`](#hf-contentrs-register)
+  - [function `register`](#hf-contentrs-register)
+  - [struct `Content`](#hf-contentrs-Content)
 - **hf_customization.rs**
   - [function `add_attachment`](#hf-customizationrs-add_attachment)
   - [function `add_pattern`](#hf-customizationrs-add_pattern)
@@ -1381,7 +1503,7 @@ owns no such record, owns several, or shares it with another entity.
 pub fn component_record(&self, component: &str, resource: u64) -> Option<(usize, u32)>
 ```
 
-**Location:** `content.rs:18`
+**Location:** `content.rs:19`
 
 ---
 
@@ -1398,10 +1520,10 @@ Returns the new loadout id, or 0 on failure.
 **Signature:**
 
 ```rust
-pub fn add_weapon(&self, weapon: &HfWeapon) -> u32
+pub fn add_weapon(&self, weapon: &Weapon) -> u32
 ```
 
-**Location:** `content.rs:31`
+**Location:** `content.rs:32`
 
 ---
 
@@ -1420,7 +1542,7 @@ The entity resource of a weapon any mod added, for
 pub fn weapon_entity(&self, weapon: u32) -> u64
 ```
 
-**Location:** `content.rs:45`
+**Location:** `content.rs:49`
 
 ---
 
@@ -1437,10 +1559,10 @@ Returns its `ProjectileType` (351 and up), or 0 on failure.
 **Signature:**
 
 ```rust
-pub fn add_projectile(&self, projectile: &HfProjectile) -> u32
+pub fn add_projectile(&self, projectile: &Projectile) -> u32
 ```
 
-**Location:** `content.rs:60`
+**Location:** `content.rs:64`
 
 ---
 
@@ -1459,7 +1581,7 @@ The settings row of a projectile a mod added, after
 pub fn projectile_row(&self, projectile_type: u32) -> usize
 ```
 
-**Location:** `content.rs:74`
+**Location:** `content.rs:81`
 
 ---
 
@@ -1476,10 +1598,10 @@ Returns its type (423 and up), or 0 on failure.
 **Signature:**
 
 ```rust
-pub fn add_explosion(&self, explosion: &HfExplosion) -> u32
+pub fn add_explosion(&self, explosion: &Explosion) -> u32
 ```
 
-**Location:** `content.rs:89`
+**Location:** `content.rs:96`
 
 ---
 
@@ -1500,7 +1622,7 @@ The row's first field is the type, and must stay.
 pub fn explosion_row(&self, explosion_type: u32) -> usize
 ```
 
-**Location:** `content.rs:105`
+**Location:** `content.rs:115`
 
 ---
 
@@ -1517,10 +1639,10 @@ Returns its type (31 and up), or 0 on failure.
 **Signature:**
 
 ```rust
-pub fn add_beam(&self, beam: &HfBeam) -> u32
+pub fn add_beam(&self, beam: &Beam) -> u32
 ```
 
-**Location:** `content.rs:120`
+**Location:** `content.rs:130`
 
 ---
 
@@ -1541,7 +1663,7 @@ The row's first field is the type, and must stay.
 pub fn beam_row(&self, beam_type: u32) -> usize
 ```
 
-**Location:** `content.rs:136`
+**Location:** `content.rs:149`
 
 ---
 
@@ -1558,10 +1680,10 @@ Returns its type (17 and up), or 0 on failure.
 **Signature:**
 
 ```rust
-pub fn add_arc(&self, arc: &HfArc) -> u32
+pub fn add_arc(&self, arc: &Arc) -> u32
 ```
 
-**Location:** `content.rs:151`
+**Location:** `content.rs:164`
 
 ---
 
@@ -1582,7 +1704,7 @@ The row's first field is the type, and must stay.
 pub fn arc_row(&self, arc_type: u32) -> usize
 ```
 
-**Location:** `content.rs:167`
+**Location:** `content.rs:183`
 
 ---
 
@@ -1600,10 +1722,10 @@ Returns its id (650 and up), or 0 on failure.
 **Signature:**
 
 ```rust
-pub fn add_damage(&self, damage: &HfDamage) -> u32
+pub fn add_damage(&self, damage: &Damage) -> u32
 ```
 
-**Location:** `content.rs:183`
+**Location:** `content.rs:199`
 
 ---
 
@@ -1622,7 +1744,7 @@ The `DamageInfo` row of a damage type a mod added, after
 pub fn damage_row(&self, id: u32) -> usize
 ```
 
-**Location:** `content.rs:197`
+**Location:** `content.rs:216`
 
 ---
 
@@ -1640,7 +1762,7 @@ The game's 64-bit resource id of a resource name.
 pub fn resource_hash(&self, name: &str) -> u64
 ```
 
-**Location:** `content.rs:210`
+**Location:** `content.rs:229`
 
 ---
 
@@ -1657,10 +1779,10 @@ Returns its `StratagemType` (150 and up), or 0 on failure.
 **Signature:**
 
 ```rust
-pub fn add_stratagem(&self, stratagem: &HfStratagem) -> u32
+pub fn add_stratagem(&self, stratagem: &Stratagem) -> u32
 ```
 
-**Location:** `content.rs:228`
+**Location:** `content.rs:247`
 
 ---
 
@@ -1679,7 +1801,7 @@ its stratagems; 0 if there is none.
 pub fn stratagem_row(&self, stratagem_type: u32) -> usize
 ```
 
-**Location:** `content.rs:242`
+**Location:** `content.rs:264`
 
 ---
 
@@ -1696,10 +1818,10 @@ Returns its resource id, or 0 on failure.
 **Signature:**
 
 ```rust
-pub fn add_entity(&self, entity: &HfEntity) -> u64
+pub fn add_entity(&self, entity: &Entity) -> u64
 ```
 
-**Location:** `content.rs:257`
+**Location:** `content.rs:279`
 
 ---
 
@@ -1716,10 +1838,10 @@ Returns its id (694 and up), or 0 on failure.
 **Signature:**
 
 ```rust
-pub fn add_behaviour(&self, behaviour: &HfBehaviour) -> u32
+pub fn add_behaviour(&self, behaviour: &Behaviour) -> u32
 ```
 
-**Location:** `content.rs:272`
+**Location:** `content.rs:297`
 
 ---
 
@@ -1736,10 +1858,10 @@ Returns 11, or 0 on failure.
 **Signature:**
 
 ```rust
-pub fn add_difficulty(&self, difficulty: &HfDifficulty) -> u32
+pub fn add_difficulty(&self, difficulty: &Difficulty) -> u32
 ```
 
-**Location:** `content.rs:287`
+**Location:** `content.rs:313`
 
 ---
 
@@ -1758,7 +1880,7 @@ table; 0 if there is none.
 pub fn difficulty_row(&self, level: u32) -> usize
 ```
 
-**Location:** `content.rs:301`
+**Location:** `content.rs:330`
 
 ---
 
@@ -1775,10 +1897,10 @@ Returns its id (2868 and up), or 0 on failure.
 **Signature:**
 
 ```rust
-pub fn add_ability(&self, ability: &HfAbility) -> u32
+pub fn add_ability(&self, ability: &Ability) -> u32
 ```
 
-**Location:** `content.rs:316`
+**Location:** `content.rs:345`
 
 ---
 
@@ -1796,10 +1918,10 @@ Returns the category handle, or 0 on failure.
 **Signature:**
 
 ```rust
-pub fn add_stratagem_category(&self, category: &HfStratagemCategory) -> u32
+pub fn add_stratagem_category(&self, category: &StratagemCategory) -> u32
 ```
 
-**Location:** `content.rs:332`
+**Location:** `content.rs:364`
 
 ---
 
@@ -1822,7 +1944,7 @@ matches.
 pub fn find(&self, kind: u32, name: &str) -> u64
 ```
 
-**Location:** `content.rs:350`
+**Location:** `content.rs:385`
 
 ---
 
@@ -1839,10 +1961,10 @@ Returns `None` past the last piece, or when the loader is too old.
 **Signature:**
 
 ```rust
-pub fn content(&self, index: u32) -> Option<HfContent>
+pub fn content(&self, index: u32) -> Option<Content>
 ```
 
-**Location:** `content.rs:368`
+**Location:** `content.rs:403`
 
 ---
 
@@ -1862,7 +1984,7 @@ Returns `HF_APPLIES_NOW`, or 0 on failure.
 pub fn copy_row(&self, table: &str, row: u64, from: u64, offset: u32, size: u32) -> u32
 ```
 
-**Location:** `content.rs:383`
+**Location:** `content.rs:418`
 
 ---
 
@@ -3378,6 +3500,2197 @@ pub fn shared_component<T: Component>(&self, resource: u64) -> Option<(&T, u32)>
 ```
 
 **Location:** `hf_component.rs:153`
+
+---
+
+## File: `hf_content.rs`
+
+### STRUCT: `Weapon`
+
+**Documentation:**
+
+```
+A new arsenal weapon (SDK 2, `add_weapon`).
+
+```ignore
+Weapon::new(HF_ITEM_AR23_LIBERATOR, "yourname/mod/rifle_gold")
+.designation("AR-23G")
+.name("Liberator Gold")
+.register(api);
+```
+```
+
+**Signature:**
+
+```rust
+pub struct Weapon
+```
+
+**Location:** `hf_content.rs:36`
+
+---
+
+### FUNCTION: `new`
+
+**Documentation:**
+
+```
+A copy of vanilla weapon `base` with the mod's model `unit`.
+```
+
+**Signature:**
+
+```rust
+pub fn new(base: u32, unit: impl Into<String>) -> Self
+```
+
+**Location:** `hf_content.rs:53`
+
+---
+
+### FUNCTION: `designation`
+
+**Documentation:**
+
+```
+Its short designation (`"AR-23G"`); absent keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn designation(mut self, text: impl Into<String>) -> Self
+```
+
+**Location:** `hf_content.rs:71`
+
+---
+
+### FUNCTION: `name`
+
+**Documentation:**
+
+```
+Its player-facing name; absent keeps the base's text.
+```
+
+**Signature:**
+
+```rust
+pub fn name(mut self, text: impl Into<String>) -> Self
+```
+
+**Location:** `hf_content.rs:77`
+
+---
+
+### FUNCTION: `description`
+
+**Documentation:**
+
+```
+Its description; absent keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn description(mut self, text: impl Into<String>) -> Self
+```
+
+**Location:** `hf_content.rs:83`
+
+---
+
+### FUNCTION: `own_components`
+
+**Documentation:**
+
+```
+Components it gets records of its own in.
+```
+
+**Signature:**
+
+```rust
+pub fn own_components<I, S>(mut self, components: I) -> Self where I: IntoIterator<Item = S>, S: Into<String>,
+```
+
+**Location:** `hf_content.rs:89`
+
+---
+
+### FUNCTION: `projectile`
+
+**Documentation:**
+
+```
+The projectile it fires; 0 keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn projectile(mut self, projectile: u32) -> Self
+```
+
+**Location:** `hf_content.rs:99`
+
+---
+
+### FUNCTION: `sound_from`
+
+**Documentation:**
+
+```
+A vanilla weapon whose firing sounds it makes; 0 keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn sound_from(mut self, weapon: u32) -> Self
+```
+
+**Location:** `hf_content.rs:105`
+
+---
+
+### FUNCTION: `own_all`
+
+**Documentation:**
+
+```
+Whether it gets a record of its own in every component of its base.
+```
+
+**Signature:**
+
+```rust
+pub fn own_all(mut self, own_all: bool) -> Self
+```
+
+**Location:** `hf_content.rs:111`
+
+---
+
+### FUNCTION: `beam`
+
+**Documentation:**
+
+```
+The beam it fires; 0 keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn beam(mut self, beam: u32) -> Self
+```
+
+**Location:** `hf_content.rs:117`
+
+---
+
+### FUNCTION: `arc`
+
+**Documentation:**
+
+```
+The arc it fires; 0 keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn arc(mut self, arc: u32) -> Self
+```
+
+**Location:** `hf_content.rs:123`
+
+---
+
+### FUNCTION: `spray_damage`
+
+**Documentation:**
+
+```
+The damage its spray deals (SDK 20); 0 keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn spray_damage(mut self, damage: u32) -> Self
+```
+
+**Location:** `hf_content.rs:129`
+
+---
+
+### STRUCT: `EntityPart`
+
+**Documentation:**
+
+```
+A part of an entity (SDK 17, [`Entity::parts`]): a component's name and the
+entity whose record it takes.
+```
+
+**Signature:**
+
+```rust
+pub struct EntityPart
+```
+
+**Location:** `hf_content.rs:192`
+
+---
+
+### FUNCTION: `new`
+
+**Documentation:**
+
+```
+A part taking `from`'s `component` record.
+```
+
+**Signature:**
+
+```rust
+pub fn new(component: impl Into<String>, from: u64) -> Self
+```
+
+**Location:** `hf_content.rs:201`
+
+---
+
+### STRUCT: `Entity`
+
+**Documentation:**
+
+```
+A new entity of any kind (SDK 4, `add_entity`).
+```
+
+**Signature:**
+
+```rust
+pub struct Entity
+```
+
+**Location:** `hf_content.rs:211`
+
+---
+
+### FUNCTION: `new`
+
+**Documentation:**
+
+```
+A copy of vanilla entity `base` under the unique resource `name`.
+
+`base` may be 0 when [`parts`](Self::parts) names every component.
+```
+
+**Signature:**
+
+```rust
+pub fn new(base: u64, name: impl Into<String>) -> Self
+```
+
+**Location:** `hf_content.rs:229`
+
+---
+
+### FUNCTION: `unit`
+
+**Documentation:**
+
+```
+A unit resource for its model; absent keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn unit(mut self, resource: impl Into<String>) -> Self
+```
+
+**Location:** `hf_content.rs:246`
+
+---
+
+### FUNCTION: `own_components`
+
+**Documentation:**
+
+```
+Components it gets records of its own in.
+```
+
+**Signature:**
+
+```rust
+pub fn own_components<I, S>(mut self, components: I) -> Self where I: IntoIterator<Item = S>, S: Into<String>,
+```
+
+**Location:** `hf_content.rs:252`
+
+---
+
+### FUNCTION: `behaviour`
+
+**Documentation:**
+
+```
+The behaviour it runs; 0 keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn behaviour(mut self, behaviour: u32) -> Self
+```
+
+**Location:** `hf_content.rs:262`
+
+---
+
+### FUNCTION: `model_from`
+
+**Documentation:**
+
+```
+A vanilla entity whose model it takes; 0 keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn model_from(mut self, entity: u64) -> Self
+```
+
+**Location:** `hf_content.rs:268`
+
+---
+
+### FUNCTION: `own_all`
+
+**Documentation:**
+
+```
+Whether it gets a record of its own in every component of its base.
+```
+
+**Signature:**
+
+```rust
+pub fn own_all(mut self, own_all: bool) -> Self
+```
+
+**Location:** `hf_content.rs:274`
+
+---
+
+### FUNCTION: `title`
+
+**Documentation:**
+
+```
+Its player-facing title; absent keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn title(mut self, text: impl Into<String>) -> Self
+```
+
+**Location:** `hf_content.rs:280`
+
+---
+
+### FUNCTION: `designation`
+
+**Documentation:**
+
+```
+Its designation (`"A/MG-101"`); absent keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn designation(mut self, text: impl Into<String>) -> Self
+```
+
+**Location:** `hf_content.rs:286`
+
+---
+
+### FUNCTION: `description`
+
+**Documentation:**
+
+```
+Its description; absent keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn description(mut self, text: impl Into<String>) -> Self
+```
+
+**Location:** `hf_content.rs:292`
+
+---
+
+### FUNCTION: `parts`
+
+**Documentation:**
+
+```
+Its components one by one, for an entity assembled from parts.
+```
+
+**Signature:**
+
+```rust
+pub fn parts<I>(mut self, parts: I) -> Self where I: IntoIterator<Item = EntityPart>,
+```
+
+**Location:** `hf_content.rs:298`
+
+---
+
+### STRUCT: `Behaviour`
+
+**Documentation:**
+
+```
+A new behaviour (SDK 4, `add_behaviour`).
+```
+
+**Signature:**
+
+```rust
+pub struct Behaviour
+```
+
+**Location:** `hf_content.rs:388`
+
+---
+
+### FUNCTION: `new`
+
+**Documentation:**
+
+```
+An extension of vanilla behaviour `base`.
+```
+
+**Signature:**
+
+```rust
+pub fn new(base: u32) -> Self
+```
+
+**Location:** `hf_content.rs:401`
+
+---
+
+### FUNCTION: `hold_seconds`
+
+**Documentation:**
+
+```
+How long it holds at the beacon; 0 keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn hold_seconds(mut self, seconds: f32) -> Self
+```
+
+**Location:** `hf_content.rs:415`
+
+---
+
+### FUNCTION: `orbit_radius`
+
+**Documentation:**
+
+```
+Metres around the beacon while it holds; 0 hovers in place.
+```
+
+**Signature:**
+
+```rust
+pub fn orbit_radius(mut self, metres: f32) -> Self
+```
+
+**Location:** `hf_content.rs:421`
+
+---
+
+### FUNCTION: `orbit_height`
+
+**Documentation:**
+
+```
+Metres above the beacon while it orbits.
+```
+
+**Signature:**
+
+```rust
+pub fn orbit_height(mut self, metres: f32) -> Self
+```
+
+**Location:** `hf_content.rs:427`
+
+---
+
+### FUNCTION: `face_target`
+
+**Documentation:**
+
+```
+Whether it turns its body toward its turret's target while it holds.
+```
+
+**Signature:**
+
+```rust
+pub fn face_target(mut self, face_target: bool) -> Self
+```
+
+**Location:** `hf_content.rs:433`
+
+---
+
+### FUNCTION: `burst_seconds`
+
+**Documentation:**
+
+```
+A turret's burst length; 0 fires as long as it keeps a target.
+```
+
+**Signature:**
+
+```rust
+pub fn burst_seconds(mut self, seconds: f32) -> Self
+```
+
+**Location:** `hf_content.rs:439`
+
+---
+
+### FUNCTION: `reserve_rounds`
+
+**Documentation:**
+
+```
+A turret's rounds beyond its magazine.
+```
+
+**Signature:**
+
+```rust
+pub fn reserve_rounds(mut self, rounds: u32) -> Self
+```
+
+**Location:** `hf_content.rs:445`
+
+---
+
+### FUNCTION: `aim_height`
+
+**Documentation:**
+
+```
+A turret's aim height above its target's feet; 0 uses the game's aim.
+```
+
+**Signature:**
+
+```rust
+pub fn aim_height(mut self, metres: f32) -> Self
+```
+
+**Location:** `hf_content.rs:451`
+
+---
+
+### STRUCT: `Damage`
+
+**Documentation:**
+
+```
+A new damage type (SDK 3, `add_damage`).
+```
+
+**Signature:**
+
+```rust
+pub struct Damage
+```
+
+**Location:** `hf_content.rs:480`
+
+---
+
+### FUNCTION: `new`
+
+**Documentation:**
+
+```
+A copy of vanilla damage `base` under the unique log `name`.
+```
+
+**Signature:**
+
+```rust
+pub fn new(base: u32, name: impl Into<String>) -> Self
+```
+
+**Location:** `hf_content.rs:488`
+
+---
+
+### FUNCTION: `scale`
+
+**Documentation:**
+
+```
+A multiplier on its standard and durable damage; 0 means 1.
+```
+
+**Signature:**
+
+```rust
+pub fn scale(mut self, scale: f32) -> Self
+```
+
+**Location:** `hf_content.rs:497`
+
+---
+
+### STRUCT: `Explosion`
+
+**Documentation:**
+
+```
+A new explosion type (SDK 17, `add_explosion`).
+```
+
+**Signature:**
+
+```rust
+pub struct Explosion
+```
+
+**Location:** `hf_content.rs:527`
+
+---
+
+### FUNCTION: `new`
+
+**Documentation:**
+
+```
+A copy of vanilla explosion `base` under the unique log `name`.
+```
+
+**Signature:**
+
+```rust
+pub fn new(base: u32, name: impl Into<String>) -> Self
+```
+
+**Location:** `hf_content.rs:539`
+
+---
+
+### FUNCTION: `damage`
+
+**Documentation:**
+
+```
+The damage it deals; 0 keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn damage(mut self, damage: u32) -> Self
+```
+
+**Location:** `hf_content.rs:552`
+
+---
+
+### FUNCTION: `inner_radius`
+
+**Documentation:**
+
+```
+Its inner radius in metres; 0 keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn inner_radius(mut self, metres: f32) -> Self
+```
+
+**Location:** `hf_content.rs:558`
+
+---
+
+### FUNCTION: `outer_radius`
+
+**Documentation:**
+
+```
+Its outer radius in metres; 0 keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn outer_radius(mut self, metres: f32) -> Self
+```
+
+**Location:** `hf_content.rs:564`
+
+---
+
+### FUNCTION: `shockwave_radius`
+
+**Documentation:**
+
+```
+Its shockwave radius in metres; 0 keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn shockwave_radius(mut self, metres: f32) -> Self
+```
+
+**Location:** `hf_content.rs:570`
+
+---
+
+### FUNCTION: `arc`
+
+**Documentation:**
+
+```
+The arc it chains; 0 keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn arc(mut self, arc: u32) -> Self
+```
+
+**Location:** `hf_content.rs:576`
+
+---
+
+### STRUCT: `Beam`
+
+**Documentation:**
+
+```
+A new beam type (SDK 17, `add_beam`).
+```
+
+**Signature:**
+
+```rust
+pub struct Beam
+```
+
+**Location:** `hf_content.rs:610`
+
+---
+
+### FUNCTION: `new`
+
+**Documentation:**
+
+```
+A copy of vanilla beam `base` under the unique log `name`.
+```
+
+**Signature:**
+
+```rust
+pub fn new(base: u32, name: impl Into<String>) -> Self
+```
+
+**Location:** `hf_content.rs:620`
+
+---
+
+### FUNCTION: `damage`
+
+**Documentation:**
+
+```
+The damage it deals; 0 keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn damage(mut self, damage: u32) -> Self
+```
+
+**Location:** `hf_content.rs:631`
+
+---
+
+### FUNCTION: `radius`
+
+**Documentation:**
+
+```
+Its radius in metres; 0 keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn radius(mut self, metres: f32) -> Self
+```
+
+**Location:** `hf_content.rs:637`
+
+---
+
+### FUNCTION: `length`
+
+**Documentation:**
+
+```
+Its length in metres; 0 keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn length(mut self, metres: f32) -> Self
+```
+
+**Location:** `hf_content.rs:643`
+
+---
+
+### STRUCT: `Arc`
+
+**Documentation:**
+
+```
+A new arc type (SDK 17, `add_arc`).
+```
+
+**Signature:**
+
+```rust
+pub struct Arc
+```
+
+**Location:** `hf_content.rs:675`
+
+---
+
+### FUNCTION: `new`
+
+**Documentation:**
+
+```
+A copy of vanilla arc `base` under the unique log `name`.
+```
+
+**Signature:**
+
+```rust
+pub fn new(base: u32, name: impl Into<String>) -> Self
+```
+
+**Location:** `hf_content.rs:683`
+
+---
+
+### FUNCTION: `damage`
+
+**Documentation:**
+
+```
+The damage it deals; 0 keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn damage(mut self, damage: u32) -> Self
+```
+
+**Location:** `hf_content.rs:692`
+
+---
+
+### STRUCT: `StratagemCategory`
+
+**Documentation:**
+
+```
+A stratagem selection-screen heading (SDK 8, `add_stratagem_category`).
+```
+
+**Signature:**
+
+```rust
+pub struct StratagemCategory
+```
+
+**Location:** `hf_content.rs:722`
+
+---
+
+### FUNCTION: `new`
+
+**Documentation:**
+
+```
+A heading under the shared identity `name`, titled `title`.
+```
+
+**Signature:**
+
+```rust
+pub fn new(name: impl Into<String>, title: impl Into<String>) -> Self
+```
+
+**Location:** `hf_content.rs:730`
+
+---
+
+### FUNCTION: `sort_order`
+
+**Documentation:**
+
+```
+Its place among the headings; lower comes first.
+```
+
+**Signature:**
+
+```rust
+pub fn sort_order(mut self, sort_order: i32) -> Self
+```
+
+**Location:** `hf_content.rs:739`
+
+---
+
+### STRUCT: `EditorEntity`
+
+**Documentation:**
+
+```
+An entity a stratagem's editor page shows, and the vanilla entity whose
+fields it shows for it.
+```
+
+**Signature:**
+
+```rust
+pub struct EditorEntity
+```
+
+**Location:** `hf_content.rs:782`
+
+---
+
+### FUNCTION: `new`
+
+**Documentation:**
+
+```
+`entity` standing in for the vanilla entity `like`.
+```
+
+**Signature:**
+
+```rust
+pub const fn new(entity: u64, like: u64) -> Self
+```
+
+**Location:** `hf_content.rs:791`
+
+---
+
+### STRUCT: `Stratagem`
+
+**Documentation:**
+
+```
+A new stratagem (SDK 4, `add_stratagem`).
+```
+
+**Signature:**
+
+```rust
+pub struct Stratagem
+```
+
+**Location:** `hf_content.rs:798`
+
+---
+
+### FUNCTION: `new`
+
+**Documentation:**
+
+```
+A copy of vanilla stratagem `base` under the unique identity `name`.
+```
+
+**Signature:**
+
+```rust
+pub fn new(base: u32, name: impl Into<String>) -> Self
+```
+
+**Location:** `hf_content.rs:821`
+
+---
+
+### FUNCTION: `title`
+
+**Documentation:**
+
+```
+The name players see; absent keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn title(mut self, text: impl Into<String>) -> Self
+```
+
+**Location:** `hf_content.rs:845`
+
+---
+
+### FUNCTION: `description`
+
+**Documentation:**
+
+```
+Its description; absent keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn description(mut self, text: impl Into<String>) -> Self
+```
+
+**Location:** `hf_content.rs:851`
+
+---
+
+### FUNCTION: `code`
+
+**Documentation:**
+
+```
+Its input code, 1 to 9 of `U`, `D`, `L`, `R`; absent keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn code(mut self, code: impl Into<String>) -> Self
+```
+
+**Location:** `hf_content.rs:857`
+
+---
+
+### FUNCTION: `icon`
+
+**Documentation:**
+
+```
+The resource name of its icon; absent keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn icon(mut self, icon: impl Into<String>) -> Self
+```
+
+**Location:** `hf_content.rs:863`
+
+---
+
+### FUNCTION: `cooldown`
+
+**Documentation:**
+
+```
+Its cooldown in seconds; 0 keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn cooldown(mut self, seconds: f32) -> Self
+```
+
+**Location:** `hf_content.rs:869`
+
+---
+
+### FUNCTION: `uses`
+
+**Documentation:**
+
+```
+Its uses; 0 keeps the base's, -1 is unlimited.
+```
+
+**Signature:**
+
+```rust
+pub fn uses(mut self, uses: i32) -> Self
+```
+
+**Location:** `hf_content.rs:875`
+
+---
+
+### FUNCTION: `payload`
+
+**Documentation:**
+
+```
+What a call spawns, up to 8 entity resources.
+```
+
+**Signature:**
+
+```rust
+pub fn payload<I>(mut self, payload: I) -> Self where I: IntoIterator<Item = u64>,
+```
+
+**Location:** `hf_content.rs:881`
+
+---
+
+### FUNCTION: `package`
+
+**Documentation:**
+
+```
+A package it loads for the mission; `u64::MAX` for none.
+```
+
+**Signature:**
+
+```rust
+pub fn package(mut self, package: u64) -> Self
+```
+
+**Location:** `hf_content.rs:890`
+
+---
+
+### FUNCTION: `loads_item`
+
+**Documentation:**
+
+```
+A loadout item whose package it also loads.
+```
+
+**Signature:**
+
+```rust
+pub fn loads_item(mut self, item: u32) -> Self
+```
+
+**Location:** `hf_content.rs:896`
+
+---
+
+### FUNCTION: `category`
+
+**Documentation:**
+
+```
+Its loadout section and ping colour; 0 keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn category(mut self, category: u32) -> Self
+```
+
+**Location:** `hf_content.rs:902`
+
+---
+
+### FUNCTION: `beam`
+
+**Documentation:**
+
+```
+Its beacon's beam; 0 keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn beam(mut self, beam: u32) -> Self
+```
+
+**Location:** `hf_content.rs:908`
+
+---
+
+### FUNCTION: `flags`
+
+**Documentation:**
+
+```
+Its traits ORed together; 0 keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn flags(mut self, flags: u32) -> Self
+```
+
+**Location:** `hf_content.rs:914`
+
+---
+
+### FUNCTION: `editor_like`
+
+**Documentation:**
+
+```
+The vanilla stratagem whose editor page it takes; 0 keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn editor_like(mut self, stratagem: u32) -> Self
+```
+
+**Location:** `hf_content.rs:920`
+
+---
+
+### FUNCTION: `editor_entities`
+
+**Documentation:**
+
+```
+The entities its editor page shows.
+```
+
+**Signature:**
+
+```rust
+pub fn editor_entities<I>(mut self, entities: I) -> Self where I: IntoIterator<Item = EditorEntity>,
+```
+
+**Location:** `hf_content.rs:926`
+
+---
+
+### FUNCTION: `selection_category`
+
+**Documentation:**
+
+```
+Its heading handle; 0 uses the vanilla section.
+```
+
+**Signature:**
+
+```rust
+pub fn selection_category(mut self, category: u32) -> Self
+```
+
+**Location:** `hf_content.rs:935`
+
+---
+
+### FUNCTION: `selection_order`
+
+**Documentation:**
+
+```
+Its place under its heading; lower comes first.
+```
+
+**Signature:**
+
+```rust
+pub fn selection_order(mut self, order: i32) -> Self
+```
+
+**Location:** `hf_content.rs:941`
+
+---
+
+### STRUCT: `Projectile`
+
+**Documentation:**
+
+```
+A new projectile type (SDK 3, `add_projectile`).
+```
+
+**Signature:**
+
+```rust
+pub struct Projectile
+```
+
+**Location:** `hf_content.rs:1031`
+
+---
+
+### FUNCTION: `new`
+
+**Documentation:**
+
+```
+A copy of vanilla projectile `base` under the unique log `name`.
+```
+
+**Signature:**
+
+```rust
+pub fn new(base: u32, name: impl Into<String>) -> Self
+```
+
+**Location:** `hf_content.rs:1044`
+
+---
+
+### FUNCTION: `damage`
+
+**Documentation:**
+
+```
+The damage its hits deal; 0 keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn damage(mut self, damage: u32) -> Self
+```
+
+**Location:** `hf_content.rs:1058`
+
+---
+
+### FUNCTION: `visual_from`
+
+**Documentation:**
+
+```
+A vanilla type whose spawn effects it takes; 0 keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn visual_from(mut self, projectile: u32) -> Self
+```
+
+**Location:** `hf_content.rs:1064`
+
+---
+
+### FUNCTION: `spawn_effect`
+
+**Documentation:**
+
+```
+A particles resource for its main effect.
+```
+
+**Signature:**
+
+```rust
+pub fn spawn_effect(mut self, resource: u64) -> Self
+```
+
+**Location:** `hf_content.rs:1070`
+
+---
+
+### FUNCTION: `flight_effect`
+
+**Documentation:**
+
+```
+A particles resource for its second effect.
+```
+
+**Signature:**
+
+```rust
+pub fn flight_effect(mut self, resource: u64) -> Self
+```
+
+**Location:** `hf_content.rs:1076`
+
+---
+
+### FUNCTION: `impact_explosion`
+
+**Documentation:**
+
+```
+The explosion of a hit; 0 keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn impact_explosion(mut self, explosion: u32) -> Self
+```
+
+**Location:** `hf_content.rs:1082`
+
+---
+
+### FUNCTION: `expiry_explosion`
+
+**Documentation:**
+
+```
+The explosion of the end of its flight; 0 keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn expiry_explosion(mut self, explosion: u32) -> Self
+```
+
+**Location:** `hf_content.rs:1088`
+
+---
+
+### STRUCT: `Difficulty`
+
+**Documentation:**
+
+```
+A new difficulty level (SDK 5, `add_difficulty`).
+```
+
+**Signature:**
+
+```rust
+pub struct Difficulty
+```
+
+**Location:** `hf_content.rs:1123`
+
+---
+
+### FUNCTION: `new`
+
+**Documentation:**
+
+```
+Level 11 under the unique resource `name`, titled `title`.
+```
+
+**Signature:**
+
+```rust
+pub fn new(name: impl Into<String>, title: impl Into<String>) -> Self
+```
+
+**Location:** `hf_content.rs:1144`
+
+---
+
+### FUNCTION: `description`
+
+**Documentation:**
+
+```
+Its description; the game shows none.
+```
+
+**Signature:**
+
+```rust
+pub fn description(mut self, text: impl Into<String>) -> Self
+```
+
+**Location:** `hf_content.rs:1166`
+
+---
+
+### FUNCTION: `encounter_points`
+
+**Documentation:**
+
+```
+The spawn budget of patrols, drops and breaches.
+```
+
+**Signature:**
+
+```rust
+pub fn encounter_points(mut self, points: f32) -> Self
+```
+
+**Location:** `hf_content.rs:1172`
+
+---
+
+### FUNCTION: `guardforce_points`
+
+**Documentation:**
+
+```
+The budget of the map's guards.
+```
+
+**Signature:**
+
+```rust
+pub fn guardforce_points(mut self, points: f32) -> Self
+```
+
+**Location:** `hf_content.rs:1178`
+
+---
+
+### FUNCTION: `spawner_cooldown`
+
+**Documentation:**
+
+```
+Seconds between the shared spawners' waves.
+```
+
+**Signature:**
+
+```rust
+pub fn spawner_cooldown(mut self, seconds: f32) -> Self
+```
+
+**Location:** `hf_content.rs:1184`
+
+---
+
+### FUNCTION: `icon`
+
+**Documentation:**
+
+```
+An icon resource the mod's data provides; absent keeps the base's.
+```
+
+**Signature:**
+
+```rust
+pub fn icon(mut self, icon: impl Into<String>) -> Self
+```
+
+**Location:** `hf_content.rs:1190`
+
+---
+
+### FUNCTION: `map_scale`
+
+**Documentation:**
+
+```
+The playable radius relative to level 10's.
+```
+
+**Signature:**
+
+```rust
+pub fn map_scale(mut self, scale: f32) -> Self
+```
+
+**Location:** `hf_content.rs:1196`
+
+---
+
+### FUNCTION: `optional_objectives`
+
+**Documentation:**
+
+```
+Optional objectives a mission draws from its list.
+```
+
+**Signature:**
+
+```rust
+pub fn optional_objectives(mut self, objectives: u32) -> Self
+```
+
+**Location:** `hf_content.rs:1202`
+
+---
+
+### FUNCTION: `major_objectives`
+
+**Documentation:**
+
+```
+Secondary objectives a mission draws from its list.
+```
+
+**Signature:**
+
+```rust
+pub fn major_objectives(mut self, objectives: u32) -> Self
+```
+
+**Location:** `hf_content.rs:1208`
+
+---
+
+### FUNCTION: `outpost_scale`
+
+**Documentation:**
+
+```
+Enemy outposts of each size relative to level 10's.
+```
+
+**Signature:**
+
+```rust
+pub fn outpost_scale(mut self, scale: f32) -> Self
+```
+
+**Location:** `hf_content.rs:1214`
+
+---
+
+### FUNCTION: `mission_minutes`
+
+**Documentation:**
+
+```
+Every mission's countdown at this level, 1 to 75; 0 keeps its own.
+```
+
+**Signature:**
+
+```rust
+pub fn mission_minutes(mut self, minutes: f32) -> Self
+```
+
+**Location:** `hf_content.rs:1220`
+
+---
+
+### FUNCTION: `flags`
+
+**Documentation:**
+
+```
+`HF_DIFFICULTY_*` flags.
+```
+
+**Signature:**
+
+```rust
+pub fn flags(mut self, flags: u32) -> Self
+```
+
+**Location:** `hf_content.rs:1226`
+
+---
+
+### FUNCTION: `patrol_frequency`
+
+**Documentation:**
+
+```
+How often roaming patrols come, relative to level 10's.
+```
+
+**Signature:**
+
+```rust
+pub fn patrol_frequency(mut self, frequency: f32) -> Self
+```
+
+**Location:** `hf_content.rs:1232`
+
+---
+
+### FUNCTION: `patrol_cap`
+
+**Documentation:**
+
+```
+The most living patrol enemies, relative to level 10's.
+```
+
+**Signature:**
+
+```rust
+pub fn patrol_cap(mut self, cap: f32) -> Self
+```
+
+**Location:** `hf_content.rs:1238`
+
+---
+
+### FUNCTION: `mission_stratagem`
+
+**Documentation:**
+
+```
+A stratagem every mission at the level grants every player.
+```
+
+**Signature:**
+
+```rust
+pub fn mission_stratagem(mut self, stratagem: u32) -> Self
+```
+
+**Location:** `hf_content.rs:1244`
+
+---
+
+### STRUCT: `Ability`
+
+**Documentation:**
+
+```
+A new ability (SDK 7, `add_ability`).
+```
+
+**Signature:**
+
+```rust
+pub struct Ability
+```
+
+**Location:** `hf_content.rs:1310`
+
+---
+
+### FUNCTION: `new`
+
+**Documentation:**
+
+```
+A hold with no base ability.
+```
+
+**Signature:**
+
+```rust
+pub fn new() -> Self
+```
+
+**Location:** `hf_content.rs:1336`
+
+---
+
+### FUNCTION: `base`
+
+**Documentation:**
+
+```
+The vanilla ability it runs after its hold; 0 finishes when the hold ends.
+```
+
+**Signature:**
+
+```rust
+pub fn base(mut self, base: u32) -> Self
+```
+
+**Location:** `hf_content.rs:1341`
+
+---
+
+### FUNCTION: `hold_seconds`
+
+**Documentation:**
+
+```
+The hold in seconds, 0 to 600.
+```
+
+**Signature:**
+
+```rust
+pub fn hold_seconds(mut self, seconds: f32) -> Self
+```
+
+**Location:** `hf_content.rs:1347`
+
+---
+
+### FUNCTION: `start_event`
+
+**Documentation:**
+
+```
+The Wwise event posted when it is set off.
+```
+
+**Signature:**
+
+```rust
+pub fn start_event(mut self, event: u32) -> Self
+```
+
+**Location:** `hf_content.rs:1353`
+
+---
+
+### FUNCTION: `second_event`
+
+**Documentation:**
+
+```
+The Wwise event posted every whole second of the hold.
+```
+
+**Signature:**
+
+```rust
+pub fn second_event(mut self, event: u32) -> Self
+```
+
+**Location:** `hf_content.rs:1359`
+
+---
+
+### FUNCTION: `final_event`
+
+**Documentation:**
+
+```
+The Wwise event posted when the hold ends and the base starts.
+```
+
+**Signature:**
+
+```rust
+pub fn final_event(mut self, event: u32) -> Self
+```
+
+**Location:** `hf_content.rs:1365`
+
+---
+
+### FUNCTION: `package`
+
+**Documentation:**
+
+```
+The package holding the sounds' bank; 0 for none.
+```
+
+**Signature:**
+
+```rust
+pub fn package(mut self, package: u64) -> Self
+```
+
+**Location:** `hf_content.rs:1371`
+
+---
+
+### FUNCTION: `flags`
+
+**Documentation:**
+
+```
+`HF_ABILITY_*` flags.
+```
+
+**Signature:**
+
+```rust
+pub fn flags(mut self, flags: u32) -> Self
+```
+
+**Location:** `hf_content.rs:1377`
+
+---
+
+### FUNCTION: `register`
+
+**Documentation:**
+
+```
+Adds it; returns its loadout id, or 0 on failure.
+```
+
+**Signature:**
+
+```rust
+pub fn register(&self, api: &HellForgeApi) -> u32
+```
+
+**Location:** `hf_content.rs:1413`
+
+---
+
+### FUNCTION: `register`
+
+**Documentation:**
+
+```
+Adds it; returns its resource id, or 0 on failure.
+```
+
+**Signature:**
+
+```rust
+pub fn register(&self, api: &HellForgeApi) -> u64
+```
+
+**Location:** `hf_content.rs:1420`
+
+---
+
+### FUNCTION: `register`
+
+**Documentation:**
+
+```
+Adds it; returns its id, or 0 on failure.
+```
+
+**Signature:**
+
+```rust
+pub fn register(&self, api: &HellForgeApi) -> u32
+```
+
+**Location:** `hf_content.rs:1427`
+
+---
+
+### FUNCTION: `register`
+
+**Documentation:**
+
+```
+Adds it; returns its id, or 0 on failure.
+```
+
+**Signature:**
+
+```rust
+pub fn register(&self, api: &HellForgeApi) -> u32
+```
+
+**Location:** `hf_content.rs:1434`
+
+---
+
+### FUNCTION: `register`
+
+**Documentation:**
+
+```
+Adds it; returns its type, or 0 on failure.
+```
+
+**Signature:**
+
+```rust
+pub fn register(&self, api: &HellForgeApi) -> u32
+```
+
+**Location:** `hf_content.rs:1441`
+
+---
+
+### FUNCTION: `register`
+
+**Documentation:**
+
+```
+Adds it; returns its type, or 0 on failure.
+```
+
+**Signature:**
+
+```rust
+pub fn register(&self, api: &HellForgeApi) -> u32
+```
+
+**Location:** `hf_content.rs:1448`
+
+---
+
+### FUNCTION: `register`
+
+**Documentation:**
+
+```
+Adds it; returns its type, or 0 on failure.
+```
+
+**Signature:**
+
+```rust
+pub fn register(&self, api: &HellForgeApi) -> u32
+```
+
+**Location:** `hf_content.rs:1455`
+
+---
+
+### FUNCTION: `register`
+
+**Documentation:**
+
+```
+Adds it; returns its handle, or 0 on failure.
+```
+
+**Signature:**
+
+```rust
+pub fn register(&self, api: &HellForgeApi) -> u32
+```
+
+**Location:** `hf_content.rs:1462`
+
+---
+
+### FUNCTION: `register`
+
+**Documentation:**
+
+```
+Adds it; returns its type, or 0 on failure.
+```
+
+**Signature:**
+
+```rust
+pub fn register(&self, api: &HellForgeApi) -> u32
+```
+
+**Location:** `hf_content.rs:1469`
+
+---
+
+### FUNCTION: `register`
+
+**Documentation:**
+
+```
+Adds it; returns its type, or 0 on failure.
+```
+
+**Signature:**
+
+```rust
+pub fn register(&self, api: &HellForgeApi) -> u32
+```
+
+**Location:** `hf_content.rs:1476`
+
+---
+
+### FUNCTION: `register`
+
+**Documentation:**
+
+```
+Adds it; returns 11, or 0 on failure.
+```
+
+**Signature:**
+
+```rust
+pub fn register(&self, api: &HellForgeApi) -> u32
+```
+
+**Location:** `hf_content.rs:1483`
+
+---
+
+### FUNCTION: `register`
+
+**Documentation:**
+
+```
+Adds it; returns its id, or 0 on failure.
+```
+
+**Signature:**
+
+```rust
+pub fn register(&self, api: &HellForgeApi) -> u32
+```
+
+**Location:** `hf_content.rs:1490`
+
+---
+
+### STRUCT: `Content`
+
+**Documentation:**
+
+```
+Content mods added (SDK 7, `content`).
+```
+
+**Signature:**
+
+```rust
+pub struct Content
+```
+
+**Location:** `hf_content.rs:1497`
 
 ---
 
