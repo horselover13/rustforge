@@ -484,17 +484,6 @@ def generate_markdown(items_by_file: dict, title: str = "Rust Public API Binding
     md = []
     md.append(f"# {title}\n")
     
-    # Table of contents
-    md.append("## Table of Contents\n")
-    for file_name in sorted(items_by_file.keys()):
-        items = items_by_file[file_name]
-        md.append(f"- **{file_name}**")
-        for item in items:
-            anchor = f"{file_name.replace('.', '').replace('/', '').replace('_', '-')}-{item.name}"
-            md.append(f"  - [{item.kind} `{item.name}`](#{anchor})")
-    md.append("")
-    
-    md.append("---\n")
     
     for file_name in sorted(items_by_file.keys()):
         items = items_by_file[file_name]
