@@ -3290,6 +3290,1067 @@ pub fn wwise_id(name: &str) -> u32
 
 ## File: `hf_component.rs`
 
+### STRUCT: `ProjectileWeapon`
+
+**Documentation:**
+
+```
+`ProjectileWeaponComponentData` (component 321, 616-byte records): a
+weapon that fires projectiles: what, how fast, its casings and firing
+sounds.
+```
+
+**Signature:**
+
+```rust
+pub struct ProjectileWeapon
+```
+
+**Location:** `hf_component.rs:67`
+
+---
+
+### STRUCT: `WeaponData`
+
+**Documentation:**
+
+```
+`WeaponDataComponentData` (component 236, 1232-byte records): a
+weapon's handling: recoil, spread, sway, fire modes (the live
+per-entity copy has another layout).
+```
+
+**Signature:**
+
+```rust
+pub struct WeaponData
+```
+
+**Location:** `hf_component.rs:274`
+
+---
+
+### STRUCT: `WeaponMagazine`
+
+**Documentation:**
+
+```
+`WeaponMagazineComponentData` (component 5, 160-byte records): a
+weapon's magazine: what it loads, how many rounds, spare magazines.
+```
+
+**Signature:**
+
+```rust
+pub struct WeaponMagazine
+```
+
+**Location:** `hf_component.rs:382`
+
+---
+
+### STRUCT: `Tag`
+
+**Documentation:**
+
+```
+`TagComponentData` (component 3, 544-byte records): what an entity is,
+as single-bit tags the game tests (kill credit, targeting...).
+```
+
+**Signature:**
+
+```rust
+pub struct Tag
+```
+
+**Location:** `hf_component.rs:442`
+
+---
+
+### STRUCT: `Mount`
+
+**Documentation:**
+
+```
+`MountComponentData` (component 283, 120-byte records): what an entity
+carries: five 24-byte slots, each made a child entity at spawn.
+```
+
+**Signature:**
+
+```rust
+pub struct Mount
+```
+
+**Location:** `hf_component.rs:471`
+
+---
+
+### STRUCT: `Behavior`
+
+**Documentation:**
+
+```
+`BehaviorComponentData` (component 284, 12-byte records): the behaviour
+an entity runs.
+```
+
+**Signature:**
+
+```rust
+pub struct Behavior
+```
+
+**Location:** `hf_component.rs:531`
+
+---
+
+### STRUCT: `LoadoutPackage`
+
+**Documentation:**
+
+```
+`LoadoutPackageComponentData` (component 28, 32-byte records): the
+package an entity's call-in loads.
+```
+
+**Signature:**
+
+```rust
+pub struct LoadoutPackage
+```
+
+**Location:** `hf_component.rs:564`
+
+---
+
+### STRUCT: `Deposit`
+
+**Documentation:**
+
+```
+`DepositComponentData` (component 177, 152-byte records): what a
+backpack or drone pack holds: ammunition or magazines.
+```
+
+**Signature:**
+
+```rust
+pub struct Deposit
+```
+
+**Location:** `hf_component.rs:601`
+
+---
+
+### STRUCT: `Health`
+
+**Documentation:**
+
+```
+`HealthComponentData` (component 224, 22096-byte records): (from the
+stats schema).
+```
+
+**Signature:**
+
+```rust
+pub struct Health
+```
+
+**Location:** `hf_component.rs:639`
+
+---
+
+### STRUCT: `Jumppack`
+
+**Documentation:**
+
+```
+`JumppackComponentData` (component 264, 280-byte records): (from the
+stats schema).
+```
+
+**Signature:**
+
+```rust
+pub struct Jumppack
+```
+
+**Location:** `hf_component.rs:2303`
+
+---
+
+### STRUCT: `Recharge`
+
+**Documentation:**
+
+```
+`RechargeComponentData` (component 99, 4-byte records): (from the stats
+schema).
+```
+
+**Signature:**
+
+```rust
+pub struct Recharge
+```
+
+**Location:** `hf_component.rs:2407`
+
+---
+
+### STRUCT: `Shield`
+
+**Documentation:**
+
+```
+`ShieldComponentData` (component 94, 344-byte records): (from the stats
+schema).
+```
+
+**Signature:**
+
+```rust
+pub struct Shield
+```
+
+**Location:** `hf_component.rs:2429`
+
+---
+
+### STRUCT: `HellpodPayload`
+
+**Documentation:**
+
+```
+`HellpodPayloadComponentData` (component 164, 12-byte records): (from
+the stats schema).
+```
+
+**Signature:**
+
+```rust
+pub struct HellpodPayload
+```
+
+**Location:** `hf_component.rs:2481`
+
+---
+
+### STRUCT: `SensorEye`
+
+**Documentation:**
+
+```
+`SensorEyeComponentData` (component 191, 44-byte records): (from the
+stats schema).
+```
+
+**Signature:**
+
+```rust
+pub struct SensorEye
+```
+
+**Location:** `hf_component.rs:2505`
+
+---
+
+### STRUCT: `Turret`
+
+**Documentation:**
+
+```
+`TurretComponentData` (component 248, 76-byte records): (from the stats
+schema).
+```
+
+**Signature:**
+
+```rust
+pub struct Turret
+```
+
+**Location:** `hf_component.rs:2537`
+
+---
+
+### STRUCT: `WeaponWindUp`
+
+**Documentation:**
+
+```
+`WeaponWindUpComponentData` (component 70, 36-byte records): (from the
+stats schema).
+```
+
+**Signature:**
+
+```rust
+pub struct WeaponWindUp
+```
+
+**Location:** `hf_component.rs:2585`
+
+---
+
+### STRUCT: `BeamWeapon`
+
+**Documentation:**
+
+```
+`BeamWeaponComponentData` (component 270, 120-byte records): (from the
+stats schema).
+```
+
+**Signature:**
+
+```rust
+pub struct BeamWeapon
+```
+
+**Location:** `hf_component.rs:2613`
+
+---
+
+### STRUCT: `WeaponHeat`
+
+**Documentation:**
+
+```
+`WeaponHeatComponentData` (component 266, 592-byte records): (from the
+stats schema).
+```
+
+**Signature:**
+
+```rust
+pub struct WeaponHeat
+```
+
+**Location:** `hf_component.rs:2649`
+
+---
+
+### STRUCT: `Eagle`
+
+**Documentation:**
+
+```
+`EagleComponentData` (component 320, 152-byte records): (from the stats
+schema).
+```
+
+**Signature:**
+
+```rust
+pub struct Eagle
+```
+
+**Location:** `hf_component.rs:2790`
+
+---
+
+### STRUCT: `Thrower`
+
+**Documentation:**
+
+```
+`ThrowerComponentData` (component 258, 752-byte records): (from the
+stats schema).
+```
+
+**Signature:**
+
+```rust
+pub struct Thrower
+```
+
+**Location:** `hf_component.rs:2834`
+
+---
+
+### STRUCT: `Bombardment`
+
+**Documentation:**
+
+```
+`BombardmentComponentData` (component 193, 192-byte records): (from the
+stats schema).
+```
+
+**Signature:**
+
+```rust
+pub struct Bombardment
+```
+
+**Location:** `hf_component.rs:2862`
+
+---
+
+### STRUCT: `Explosive`
+
+**Documentation:**
+
+```
+`ExplosiveComponentData` (component 255, 360-byte records): (from the
+stats schema).
+```
+
+**Signature:**
+
+```rust
+pub struct Explosive
+```
+
+**Location:** `hf_component.rs:2931`
+
+---
+
+### STRUCT: `Throwable`
+
+**Documentation:**
+
+```
+`ThrowableComponentData` (component 259, 360-byte records): (from the
+stats schema).
+```
+
+**Signature:**
+
+```rust
+pub struct Throwable
+```
+
+**Location:** `hf_component.rs:2973`
+
+---
+
+### STRUCT: `VehicleMotion`
+
+**Documentation:**
+
+```
+`VehicleMotionComponentData` (component 225, 456-byte records): (from
+the stats schema).
+```
+
+**Signature:**
+
+```rust
+pub struct VehicleMotion
+```
+
+**Location:** `hf_component.rs:3052`
+
+---
+
+### STRUCT: `WeaponCharge`
+
+**Documentation:**
+
+```
+`WeaponChargeComponentData` (component 204, 216-byte records): (from
+the stats schema).
+```
+
+**Signature:**
+
+```rust
+pub struct WeaponCharge
+```
+
+**Location:** `hf_component.rs:3076`
+
+---
+
+### STRUCT: `WeaponReload`
+
+**Documentation:**
+
+```
+`WeaponReloadComponentData` (component 113, 80-byte records): (from the
+stats schema).
+```
+
+**Signature:**
+
+```rust
+pub struct WeaponReload
+```
+
+**Location:** `hf_component.rs:3187`
+
+---
+
+### STRUCT: `WeaponRounds`
+
+**Documentation:**
+
+```
+`WeaponRoundsComponentData` (component 117, 136-byte records): (from
+the stats schema).
+```
+
+**Signature:**
+
+```rust
+pub struct WeaponRounds
+```
+
+**Location:** `hf_component.rs:3302`
+
+---
+
+### STRUCT: `ArcWeapon`
+
+**Documentation:**
+
+```
+`ArcWeaponComponentData` (component 265, 80-byte records): (from the
+stats schema).
+```
+
+**Signature:**
+
+```rust
+pub struct ArcWeapon
+```
+
+**Location:** `hf_component.rs:3355`
+
+---
+
+### STRUCT: `SprayWeapon`
+
+**Documentation:**
+
+```
+`SprayWeaponComponentData` (component 315, 224-byte records): a spray
+weapon (flamethrowers, the Sterilizer, enemy sprays): the damage its
+spray deals and the projectiles an enemy spray throws, all in the
+weapon's own record (no shared settings row).
+```
+
+**Signature:**
+
+```rust
+pub struct SprayWeapon
+```
+
+**Location:** `hf_component.rs:3381`
+
+---
+
+### STRUCT: `HiveMind`
+
+**Documentation:**
+
+```
+`HiveMindComponentData` (component 212, 1084-byte records): a mission's
+enemy director: the mission's authored launch timer (HD2Runtime's
+domains/missions.lua).
+```
+
+**Signature:**
+
+```rust
+pub struct HiveMind
+```
+
+**Location:** `hf_component.rs:3417`
+
+---
+
+### STRUCT: `OrbitalAbility`
+
+**Documentation:**
+
+```
+`OrbitalAbilityComponentData` (component 308, 552-byte records):
+OrbitalAbilityComponentData (fields from the stats schema).
+```
+
+**Signature:**
+
+```rust
+pub struct OrbitalAbility
+```
+
+**Location:** `hf_component.rs:3831`
+
+---
+
+### STRUCT: `Rotation`
+
+**Documentation:**
+
+```
+`RotationComponentData` (component 310, 312-byte records):
+RotationComponentData (fields from the stats schema).
+```
+
+**Signature:**
+
+```rust
+pub struct Rotation
+```
+
+**Location:** `hf_component.rs:3875`
+
+---
+
+### STRUCT: `Displacement`
+
+**Documentation:**
+
+```
+`DisplacementComponentData` (component 274, 632-byte records):
+DisplacementComponentData (fields from the stats schema).
+```
+
+**Signature:**
+
+```rust
+pub struct Displacement
+```
+
+**Location:** `hf_component.rs:3907`
+
+---
+
+### STRUCT: `SeekingMissile`
+
+**Documentation:**
+
+```
+`SeekingMissileComponentData` (component 196, 272-byte records):
+SeekingMissileComponentData: a seeking missile's flight (speeds, turn
+rates, guidance) and its spread.
+```
+
+**Signature:**
+
+```rust
+pub struct SeekingMissile
+```
+
+**Location:** `hf_component.rs:3976`
+
+---
+
+### STRUCT: `LoadoutEntry`
+
+**Documentation:**
+
+```
+`LoadoutEntryComponentData` (component 29, 32-byte records):
+LoadoutEntryComponentData (fields from the stats schema).
+```
+
+**Signature:**
+
+```rust
+pub struct LoadoutEntry
+```
+
+**Location:** `hf_component.rs:4103`
+
+---
+
+### STRUCT: `HellpodRack`
+
+**Documentation:**
+
+```
+`HellpodRackComponentData` (component 155, 568-byte records): a
+call-in's hellpod rack: eight 64-byte slots (the item each delivers),
+and how many spawn (+556).
+```
+
+**Signature:**
+
+```rust
+pub struct HellpodRack
+```
+
+**Location:** `hf_component.rs:4144`
+
+---
+
+### STRUCT: `Avatar`
+
+**Documentation:**
+
+```
+`AvatarComponentData` (component 232, 852-byte records):
+AvatarComponentData (fields from the stats schema).
+```
+
+**Signature:**
+
+```rust
+pub struct Avatar
+```
+
+**Location:** `hf_component.rs:4216`
+
+---
+
+### STRUCT: `Inventory`
+
+**Documentation:**
+
+```
+`InventoryComponentData` (component 241, 144-byte records):
+InventoryComponentData (fields from the stats schema).
+```
+
+**Signature:**
+
+```rust
+pub struct Inventory
+```
+
+**Location:** `hf_component.rs:4320`
+
+---
+
+### STRUCT: `MeleeWeapon`
+
+**Documentation:**
+
+```
+`MeleeWeaponComponentData` (component 268, 192-byte records):
+MeleeWeaponComponentData (fields from the stats schema).
+```
+
+**Signature:**
+
+```rust
+pub struct MeleeWeapon
+```
+
+**Location:** `hf_component.rs:4344`
+
+---
+
+### STRUCT: `AbilityWeapon`
+
+**Documentation:**
+
+```
+`AbilityWeaponComponentData` (component 267, 88-byte records): an
+ability weapon's two fire modes: the ability each starts on the weapon
+when it fires (the C4 detonator's, the silo's targeting remote's).
+```
+
+**Signature:**
+
+```rust
+pub struct AbilityWeapon
+```
+
+**Location:** `hf_component.rs:4369`
+
+---
+
+### STRUCT: `Unit`
+
+**Documentation:**
+
+```
+`UnitComponentData` (component 88, 136-byte records): UnitComponentData
+(fields from the stats schema).
+```
+
+**Signature:**
+
+```rust
+pub struct Unit
+```
+
+**Location:** `hf_component.rs:4417`
+
+---
+
+### STRUCT: `SquadTransportFormation`
+
+**Documentation:**
+
+```
+`SquadTransportFormationComponentData` (component 122, 48-byte
+records): SquadTransportFormationComponentData (fields from the stats
+schema).
+```
+
+**Signature:**
+
+```rust
+pub struct SquadTransportFormation
+```
+
+**Location:** `hf_component.rs:4451`
+
+---
+
+### STRUCT: `SquadTransport`
+
+**Documentation:**
+
+```
+`SquadTransportComponentData` (component 97, 136-byte records):
+SquadTransportComponentData (fields from the stats schema).
+```
+
+**Signature:**
+
+```rust
+pub struct SquadTransport
+```
+
+**Location:** `hf_component.rs:4487`
+
+---
+
+### STRUCT: `Gore`
+
+**Documentation:**
+
+```
+`GoreComponentData` (component 230, 33488-byte records):
+GoreComponentData (fields from the stats schema).
+```
+
+**Signature:**
+
+```rust
+pub struct Gore
+```
+
+**Location:** `hf_component.rs:4515`
+
+---
+
+### STRUCT: `AiSpawner`
+
+**Documentation:**
+
+```
+`AiSpawnerComponentData` (component 182, 196-byte records):
+AiSpawnerComponentData (fields from the stats schema).
+```
+
+**Signature:**
+
+```rust
+pub struct AiSpawner
+```
+
+**Location:** `hf_component.rs:4539`
+
+---
+
+### STRUCT: `StratagemBlocker`
+
+**Documentation:**
+
+```
+`StratagemBlockerComponentData` (component 25, 20-byte records):
+StratagemBlockerComponentData (fields from the stats schema).
+```
+
+**Signature:**
+
+```rust
+pub struct StratagemBlocker
+```
+
+**Location:** `hf_component.rs:4595`
+
+---
+
+### STRUCT: `Bughole`
+
+**Documentation:**
+
+```
+`BugholeComponentData` (component 216, 40-byte records):
+BugholeComponentData (fields from the stats schema).
+```
+
+**Signature:**
+
+```rust
+pub struct Bughole
+```
+
+**Location:** `hf_component.rs:4623`
+
+---
+
+### STRUCT: `Equipment`
+
+**Documentation:**
+
+```
+`EquipmentComponentData` (component 233, 232-byte records): how a held
+item is wielded, holstered and dropped: nodes, timings, the Helldiver's
+animations and grip.
+```
+
+**Signature:**
+
+```rust
+pub struct Equipment
+```
+
+**Location:** `hf_component.rs:4648`
+
+---
+
+### STRUCT: `Wieldable`
+
+**Documentation:**
+
+```
+`WieldableComponentData` (component 111, 32-byte records): aiming down
+sights and the events of taking it in hand.
+```
+
+**Signature:**
+
+```rust
+pub struct Wieldable
+```
+
+**Location:** `hf_component.rs:4813`
+
+---
+
+### STRUCT: `Attachable`
+
+**Documentation:**
+
+```
+`AttachableComponentData` (component 262, 64-byte records): how it
+attaches to a Helldiver or other unit, and its physics actor.
+```
+
+**Signature:**
+
+```rust
+pub struct Attachable
+```
+
+**Location:** `hf_component.rs:4859`
+
+---
+
+### STRUCT: `WeaponCustomization`
+
+**Documentation:**
+
+```
+`WeaponCustomizationComponentData` (component 271, 4872-byte records):
+a weapon's attachment slots, default attachments and the attachment
+units it names itself.
+```
+
+**Signature:**
+
+```rust
+pub struct WeaponCustomization
+```
+
+**Location:** `hf_component.rs:4925`
+
+---
+
+### STRUCT: `AiEnemy`
+
+**Documentation:**
+
+```
+`AiEnemyComponentData` (component 302, 732-byte records): an enemy's AI
+behaviours: each state's movement settings, its charge.
+```
+
+**Signature:**
+
+```rust
+pub struct AiEnemy
+```
+
+**Location:** `hf_component.rs:4992`
+
+---
+
+### STRUCT: `Locomotion`
+
+**Documentation:**
+
+```
+`LocomotionComponentData` (component 311, 4624-byte records): how an
+enemy's legs move it: eight locomotion sets (animation speed bands,
+turn animations), its acceleration and deceleration.
+```
+
+**Signature:**
+
+```rust
+pub struct Locomotion
+```
+
+**Location:** `hf_component.rs:5087`
+
+---
+
+### STRUCT: `StatusEffectReceiver`
+
+**Documentation:**
+
+```
+`StatusEffectReceiverComponentData` (component 307, 46600-byte
+records): the statuses an entity takes: 8 zones of 33 susceptibility
+entries (0xB0 each, packed up to the first type 0; zone 0 at +8) and 8
+duration multipliers at +0xB5C8.
+```
+
+**Signature:**
+
+```rust
+pub struct StatusEffectReceiver
+```
+
+**Location:** `hf_component.rs:5117`
+
+---
+
+### STRUCT: `ComponentMut`
+
+**Documentation:**
+
+```
+An entity's component record, as [`HellForgeApi::component_mut`] lends it.
+
+Its edits are written back into the loader's record when it drops, leaving
+the record's padding as it is.
+```
+
+**Signature:**
+
+```rust
+pub struct ComponentMut<'a, T: Component>
+```
+
+**Location:** `hf_component.rs:5804`
+
+---
+
 ### FUNCTION: `component`
 
 **Documentation:**
@@ -3298,17 +4359,18 @@ pub fn wwise_id(name: &str) -> u32
 An entity's own record of component `T`, after
 `HF_EVENT_ENTITIES_READY`.
 
-Returns `None` when the entity does not own the record, owns several,
-the loader is older than SDK 6, or its layout is unknown.
+Returns a copy of the record's named fields: `None` when the entity does
+not own the record, owns several, the loader is older than SDK 6, or its
+layout is unknown.
 ```
 
 **Signature:**
 
 ```rust
-pub fn component<T: Component>(&self, entity: HfRef) -> Option<&T>
+pub fn component<T: Component>(&self, entity: HfRef) -> Option<T>
 ```
 
-**Location:** `hf_component.rs:123`
+**Location:** `hf_component.rs:5836`
 
 ---
 
@@ -3319,21 +4381,25 @@ pub fn component<T: Component>(&self, entity: HfRef) -> Option<&T>
 ```
 An entity's own record of component `T`, for writing.
 
+The returned guard's fields are written back into the loader's record
+when it drops.
+
 # Safety
 Only write the record of an entity a mod added: its records are
 writable. A vanilla entity's record is the game's read-only data, and
 writing through it crashes the game. The caller must also make sure no
 other reference or game code touches the record at the same time, and
-must call on the game thread.
+must call on the game thread. The guard must not outlive that update:
+it writes every named field back when it drops.
 ```
 
 **Signature:**
 
 ```rust
-pub unsafe fn component_mut<T: Component>(&self, entity: HfRef) -> Option<&mut T>
+pub unsafe fn component_mut<T: Component>(&self, entity: HfRef) -> Option<ComponentMut<'_, T>>
 ```
 
-**Location:** `hf_component.rs:137`
+**Location:** `hf_component.rs:5854`
 
 ---
 
@@ -3346,21 +4412,21 @@ The record of component `T` that `resource` owns, after
 `HF_EVENT_ENTITIES_READY`.
 
 This is [`component_record`](Self::component_record) with the type
-applied: it returns the record and its stride, or `None` when the
-entity owns no such record, owns several, or shares it with another
-entity.
+applied: it returns a copy of the record's named fields and its stride,
+or `None` when the resource owns no such record, owns several, or shares
+it with another entity.
 
-Unlike [`component`](Self::component), this lookup has no layout or
-size check, so `T` must match the record the resource actually owns.
+Unlike [`component`](Self::component), this lookup has no layout or size
+check, so `T` must match the record the resource actually owns.
 ```
 
 **Signature:**
 
 ```rust
-pub fn shared_component<T: Component>(&self, resource: u64) -> Option<(&T, u32)>
+pub fn shared_component<T: Component>(&self, resource: u64) -> Option<(T, u32)>
 ```
 
-**Location:** `hf_component.rs:153`
+**Location:** `hf_component.rs:5874`
 
 ---
 
