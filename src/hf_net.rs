@@ -7,13 +7,12 @@
 
 #![allow(dead_code)]
 
-use crate::hf_api::{HF_API, HellForgeApi};
+use crate::hf_api::{HF_API, HellForgeApi, listeners::EventKind};
 use crate::rust_ffi::{
-    HF_ON_MESSAGE, HF_ON_SHARE, HF_RPC_DROP, HF_RPC_KEEP, HF_RPC_KIND_ARRAY, HF_RPC_KIND_BOOL,
-    HF_RPC_KIND_DIRECTION, HF_RPC_KIND_FLOAT, HF_RPC_KIND_ID64, HF_RPC_KIND_INT,
-    HF_RPC_KIND_QUATERNION, HF_RPC_KIND_STRING, HF_RPC_KIND_U32, HF_RPC_KIND_U64,
-    HF_RPC_KIND_VECTOR2, HF_RPC_KIND_VECTOR3, HfEventInfo, HfMessageEvent, HfMod, HfRpcArg,
-    HfRpcEvent, HfShareEvent,
+    HF_RPC_DROP, HF_RPC_KEEP, HF_RPC_KIND_ARRAY, HF_RPC_KIND_BOOL, HF_RPC_KIND_DIRECTION,
+    HF_RPC_KIND_FLOAT, HF_RPC_KIND_ID64, HF_RPC_KIND_INT, HF_RPC_KIND_QUATERNION,
+    HF_RPC_KIND_STRING, HF_RPC_KIND_U32, HF_RPC_KIND_U64, HF_RPC_KIND_VECTOR2, HF_RPC_KIND_VECTOR3,
+    HfEventInfo, HfMessageEvent, HfMod, HfRpcArg, HfRpcEvent, HfShareEvent,
 };
 use std::ffi::{CString, c_void};
 use std::mem::size_of;
@@ -662,7 +661,7 @@ impl HellForgeApi {
 
         let user = Box::into_raw(Box::new(Mutex::new(callback))) as *mut c_void;
         let registered =
-            unsafe { self.subscribe(HF_ON_MESSAGE, Some(message_trampoline::<F>), user, 0) };
+            unsafe { self.subscribe(EventKind::Message, Some(message_trampoline::<F>), user, 0) };
 
         if !registered {
             // The loader will never call the trampoline: take the allocation
@@ -690,7 +689,7 @@ impl HellForgeApi {
 
         let user = Box::into_raw(Box::new(Mutex::new(callback))) as *mut c_void;
         let registered =
-            unsafe { self.subscribe(HF_ON_SHARE, Some(share_trampoline::<F>), user, 0) };
+            unsafe { self.subscribe(EventKind::Share, Some(share_trampoline::<F>), user, 0) };
 
         if !registered {
             drop(unsafe { Box::from_raw(user as *mut Mutex<F>) });

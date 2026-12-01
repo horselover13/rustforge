@@ -1648,6 +1648,297 @@ pub fn global(&self, name: &str) -> usize
 
 ## File: `hf_api/listeners.rs`
 
+### FUNCTION: `from_raw`
+
+**Documentation:**
+
+```
+Converts the raw `HF_ON_*` value.
+```
+
+**Signature:**
+
+```rust
+pub const fn from_raw(raw: u32) -> Self
+```
+
+**Location:** `listeners.rs:65`
+
+---
+
+### FUNCTION: `as_raw`
+
+**Documentation:**
+
+```
+The raw `HF_ON_*` value.
+```
+
+**Signature:**
+
+```rust
+pub const fn as_raw(self) -> u32
+```
+
+**Location:** `listeners.rs:89`
+
+---
+
+### STRUCT: `EventInfo`
+
+**Documentation:**
+
+```
+An event's common header, as the listener sees it.
+```
+
+**Signature:**
+
+```rust
+pub struct EventInfo
+```
+
+**Location:** `listeners.rs:154`
+
+---
+
+### STRUCT: `StateEvent`
+
+**Documentation:**
+
+```
+`HF_ON_STATE`, `HF_ON_MISSION_START`, `HF_ON_MISSION_END`.
+```
+
+**Signature:**
+
+```rust
+pub struct StateEvent
+```
+
+**Location:** `listeners.rs:181`
+
+---
+
+### STRUCT: `PlayerEvent`
+
+**Documentation:**
+
+```
+`HF_ON_PLAYER_SPAWN`, `HF_ON_PLAYER_DOWN`.
+```
+
+**Signature:**
+
+```rust
+pub struct PlayerEvent
+```
+
+**Location:** `listeners.rs:191`
+
+---
+
+### STRUCT: `DamageEvent`
+
+**Documentation:**
+
+```
+`HF_ON_DAMAGE`: damage this machine's game applies.
+```
+
+**Signature:**
+
+```rust
+pub struct DamageEvent
+```
+
+**Location:** `listeners.rs:203`
+
+---
+
+### STRUCT: `StratagemEvent`
+
+**Documentation:**
+
+```
+`HF_ON_STRATAGEM`: a stratagem's beacon activates.
+```
+
+**Signature:**
+
+```rust
+pub struct StratagemEvent
+```
+
+**Location:** `listeners.rs:224`
+
+---
+
+### STRUCT: `KillEvent`
+
+**Documentation:**
+
+```
+`HF_ON_KILL`: something was killed.
+```
+
+**Signature:**
+
+```rust
+pub struct KillEvent
+```
+
+**Location:** `listeners.rs:236`
+
+---
+
+### STRUCT: `SpawnEvent`
+
+**Documentation:**
+
+```
+`HF_ON_SPAWN`: an entity was spawned.
+```
+
+**Signature:**
+
+```rust
+pub struct SpawnEvent
+```
+
+**Location:** `listeners.rs:250`
+
+---
+
+### STRUCT: `HealEvent`
+
+**Documentation:**
+
+```
+`HF_ON_HEAL`: a Helldiver's health went up.
+```
+
+**Signature:**
+
+```rust
+pub struct HealEvent
+```
+
+**Location:** `listeners.rs:264`
+
+---
+
+### STRUCT: `StatSource`
+
+**Documentation:**
+
+```
+One source of a stat's growth (`HF_STAT_SOURCES`).
+```
+
+**Signature:**
+
+```rust
+pub struct StatSource
+```
+
+**Location:** `listeners.rs:282`
+
+---
+
+### STRUCT: `StatEvent`
+
+**Documentation:**
+
+```
+`HF_ON_STAT`: the local player's mission stats grew.
+```
+
+**Signature:**
+
+```rust
+pub struct StatEvent
+```
+
+**Location:** `listeners.rs:290`
+
+---
+
+### STRUCT: `WeaponEvent`
+
+**Documentation:**
+
+```
+`HF_ON_WEAPON`: what the local player's Helldiver holds changed.
+```
+
+**Signature:**
+
+```rust
+pub struct WeaponEvent
+```
+
+**Location:** `listeners.rs:310`
+
+---
+
+### STRUCT: `ExplosionEvent`
+
+**Documentation:**
+
+```
+`HF_ON_EXPLOSION`: an explosion was requested.
+```
+
+**Signature:**
+
+```rust
+pub struct ExplosionEvent
+```
+
+**Location:** `listeners.rs:328`
+
+---
+
+### STRUCT: `BugholeEvent`
+
+**Documentation:**
+
+```
+`HF_ON_BUGHOLE`: a bug hole was closed.
+```
+
+**Signature:**
+
+```rust
+pub struct BugholeEvent
+```
+
+**Location:** `listeners.rs:343`
+
+---
+
+### STRUCT: `DamagePreEvent`
+
+**Documentation:**
+
+```
+`HF_ON_DAMAGE_PRE`: damage about to apply, which the listener may change.
+
+Set [`DamagePreEvent::damage`]'s `amount` (before armour and multipliers;
+-1 kills) or [`DamagePreEvent::cancel`] to change the game's damage.
+```
+
+**Signature:**
+
+```rust
+pub struct DamagePreEvent
+```
+
+**Location:** `listeners.rs:364`
+
+---
+
 ### FUNCTION: `on_game_thread`
 
 **Documentation:**
@@ -1668,7 +1959,7 @@ the DLL is unloaded.
 pub fn on_game_thread<F>(&self, callback: F) -> Result<(), CallbackError> where F: FnMut(&HellForgeApi, f32) + Send + 'static,
 ```
 
-**Location:** `listeners.rs:45`
+**Location:** `listeners.rs:892`
 
 ---
 
@@ -1687,15 +1978,323 @@ unchanged. Returns `true` when the listener was registered.
 `listener`, when called, must treat its event pointer as the layout of
 `kind` and must not keep it after returning. `user` must remain valid
 for the session, or be null.
+
+Prefer the typed `on_*` methods, which decode the event for you.
 ```
 
 **Signature:**
 
 ```rust
-pub unsafe fn subscribe( &self, kind: u32, listener: HfListener, user: *mut c_void, priority: i32, ) -> bool
+pub unsafe fn subscribe( &self, kind: EventKind, listener: HfListener, user: *mut c_void, priority: i32, ) -> bool
 ```
 
-**Location:** `listeners.rs:80`
+**Location:** `listeners.rs:929`
+
+---
+
+### FUNCTION: `on_state`
+
+**Documentation:**
+
+```
+Calls `callback` when the game's state changes (`HF_ON_STATE`).
+
+Listeners run on the game thread, highest priority first (equal
+priorities in subscription order). Returns `true` when registered.
+```
+
+**Signature:**
+
+```rust
+pub fn on_state<F>(&self, priority: i32, callback: F) -> bool where F: FnMut(&HellForgeApi, &StateEvent) + Send + 'static,
+```
+
+**Location:** `listeners.rs:951`
+
+---
+
+### FUNCTION: `on_mission_start`
+
+**Documentation:**
+
+```
+Calls `callback` when the game enters a mission (`HF_ON_MISSION_START`).
+
+The event's `to` is the mission state. Returns `true` when registered.
+```
+
+**Signature:**
+
+```rust
+pub fn on_mission_start<F>(&self, priority: i32, callback: F) -> bool where F: FnMut(&HellForgeApi, &StateEvent) + Send + 'static,
+```
+
+**Location:** `listeners.rs:961`
+
+---
+
+### FUNCTION: `on_mission_end`
+
+**Documentation:**
+
+```
+Calls `callback` when the game leaves a mission (`HF_ON_MISSION_END`).
+
+The event's `to` is where it went. Returns `true` when registered.
+```
+
+**Signature:**
+
+```rust
+pub fn on_mission_end<F>(&self, priority: i32, callback: F) -> bool where F: FnMut(&HellForgeApi, &StateEvent) + Send + 'static,
+```
+
+**Location:** `listeners.rs:971`
+
+---
+
+### FUNCTION: `on_player_spawn`
+
+**Documentation:**
+
+```
+Calls `callback` when a player is on the ground (`HF_ON_PLAYER_SPAWN`).
+
+That is a drop-in or a reinforcement. Returns `true` when registered.
+```
+
+**Signature:**
+
+```rust
+pub fn on_player_spawn<F>(&self, priority: i32, callback: F) -> bool where F: FnMut(&HellForgeApi, &PlayerEvent) + Send + 'static,
+```
+
+**Location:** `listeners.rs:981`
+
+---
+
+### FUNCTION: `on_player_down`
+
+**Documentation:**
+
+```
+Calls `callback` when a player is down (`HF_ON_PLAYER_DOWN`).
+
+The player died and waits to be reinforced. Returns `true` when
+registered.
+```
+
+**Signature:**
+
+```rust
+pub fn on_player_down<F>(&self, priority: i32, callback: F) -> bool where F: FnMut(&HellForgeApi, &PlayerEvent) + Send + 'static,
+```
+
+**Location:** `listeners.rs:992`
+
+---
+
+### FUNCTION: `on_damage`
+
+**Documentation:**
+
+```
+Calls `callback` for damage this machine's game applies (`HF_ON_DAMAGE`).
+
+The damage is seen before armour and multipliers. Returns `true` when
+registered.
+```
+
+**Signature:**
+
+```rust
+pub fn on_damage<F>(&self, priority: i32, callback: F) -> bool where F: FnMut(&HellForgeApi, &DamageEvent) + Send + 'static,
+```
+
+**Location:** `listeners.rs:1003`
+
+---
+
+### FUNCTION: `on_damage_pre`
+
+**Documentation:**
+
+```
+Calls `callback` for damage about to apply (`HF_ON_DAMAGE_PRE`).
+
+The listener may set [`DamagePreEvent::damage`]'s `amount` (before
+armour and multipliers; -1 kills) or [`DamagePreEvent::cancel`].
+Returns `true` when registered.
+```
+
+**Signature:**
+
+```rust
+pub fn on_damage_pre<F>(&self, priority: i32, callback: F) -> bool where F: FnMut(&HellForgeApi, &mut DamagePreEvent) + Send + 'static,
+```
+
+**Location:** `listeners.rs:1015`
+
+---
+
+### FUNCTION: `on_stratagem`
+
+**Documentation:**
+
+```
+Calls `callback` when a stratagem's beacon activates (`HF_ON_STRATAGEM`).
+
+Returns `true` when registered.
+```
+
+**Signature:**
+
+```rust
+pub fn on_stratagem<F>(&self, priority: i32, callback: F) -> bool where F: FnMut(&HellForgeApi, &StratagemEvent) + Send + 'static,
+```
+
+**Location:** `listeners.rs:1043`
+
+---
+
+### FUNCTION: `on_kill`
+
+**Documentation:**
+
+```
+Calls `callback` when something is killed (`HF_ON_KILL`).
+
+Returns `true` when registered.
+```
+
+**Signature:**
+
+```rust
+pub fn on_kill<F>(&self, priority: i32, callback: F) -> bool where F: FnMut(&HellForgeApi, &KillEvent) + Send + 'static,
+```
+
+**Location:** `listeners.rs:1053`
+
+---
+
+### FUNCTION: `on_spawn`
+
+**Documentation:**
+
+```
+Calls `callback` when an entity is spawned (`HF_ON_SPAWN`).
+
+The event includes remote spawns. Returns `true` when registered.
+```
+
+**Signature:**
+
+```rust
+pub fn on_spawn<F>(&self, priority: i32, callback: F) -> bool where F: FnMut(&HellForgeApi, &SpawnEvent) + Send + 'static,
+```
+
+**Location:** `listeners.rs:1063`
+
+---
+
+### FUNCTION: `on_heal`
+
+**Documentation:**
+
+```
+Calls `callback` when a Helldiver's health goes up (`HF_ON_HEAL`).
+
+Returns `true` when registered.
+```
+
+**Signature:**
+
+```rust
+pub fn on_heal<F>(&self, priority: i32, callback: F) -> bool where F: FnMut(&HellForgeApi, &HealEvent) + Send + 'static,
+```
+
+**Location:** `listeners.rs:1073`
+
+---
+
+### FUNCTION: `on_stat`
+
+**Documentation:**
+
+```
+Calls `callback` when the local player's mission stats grow (`HF_ON_STAT`).
+
+Returns `true` when registered.
+```
+
+**Signature:**
+
+```rust
+pub fn on_stat<F>(&self, priority: i32, callback: F) -> bool where F: FnMut(&HellForgeApi, &StatEvent) + Send + 'static,
+```
+
+**Location:** `listeners.rs:1083`
+
+---
+
+### FUNCTION: `on_weapon`
+
+**Documentation:**
+
+```
+Calls `callback` when what the local Helldiver holds changes
+(`HF_ON_WEAPON`).
+
+Returns `true` when registered.
+```
+
+**Signature:**
+
+```rust
+pub fn on_weapon<F>(&self, priority: i32, callback: F) -> bool where F: FnMut(&HellForgeApi, &WeaponEvent) + Send + 'static,
+```
+
+**Location:** `listeners.rs:1094`
+
+---
+
+### FUNCTION: `on_explosion`
+
+**Documentation:**
+
+```
+Calls `callback` for an explosion request (`HF_ON_EXPLOSION`).
+
+Returns `true` when registered.
+```
+
+**Signature:**
+
+```rust
+pub fn on_explosion<F>(&self, priority: i32, callback: F) -> bool where F: FnMut(&HellForgeApi, &ExplosionEvent) + Send + 'static,
+```
+
+**Location:** `listeners.rs:1104`
+
+---
+
+### FUNCTION: `on_bughole`
+
+**Documentation:**
+
+```
+Calls `callback` when a bug hole closes (`HF_ON_BUGHOLE`).
+
+Returns `true` when registered.
+```
+
+**Signature:**
+
+```rust
+pub fn on_bughole<F>(&self, priority: i32, callback: F) -> bool where F: FnMut(&HellForgeApi, &BugholeEvent) + Send + 'static,
+```
+
+**Location:** `listeners.rs:1114`
 
 ---
 
@@ -11983,7 +12582,7 @@ callback only.
 pub struct MessageEvent<'a>
 ```
 
-**Location:** `hf_net.rs:48`
+**Location:** `hf_net.rs:47`
 
 ---
 
@@ -12004,7 +12603,7 @@ callback only.
 pub struct ShareEvent<'a>
 ```
 
-**Location:** `hf_net.rs:60`
+**Location:** `hf_net.rs:59`
 
 ---
 
@@ -12026,7 +12625,7 @@ or decode a named RPC with [`RpcMessage::decode`].
 pub struct RpcEvent<'a>
 ```
 
-**Location:** `hf_net.rs:258`
+**Location:** `hf_net.rs:257`
 
 ---
 
@@ -12044,7 +12643,7 @@ The peer that sent it.
 pub const fn sender(&self) -> u64
 ```
 
-**Location:** `hf_net.rs:266`
+**Location:** `hf_net.rs:265`
 
 ---
 
@@ -12062,7 +12661,7 @@ Its id (`HF_RPC_...`, or [`rpc::ALL`] in `rpc_listen`).
 pub const fn rpc(&self) -> u32
 ```
 
-**Location:** `hf_net.rs:271`
+**Location:** `hf_net.rs:270`
 
 ---
 
@@ -12080,7 +12679,7 @@ How many argument entries it has, including each array's count entry.
 pub const fn count(&self) -> usize
 ```
 
-**Location:** `hf_net.rs:276`
+**Location:** `hf_net.rs:275`
 
 ---
 
@@ -12098,7 +12697,7 @@ The raw arguments, for callers that walk them themselves.
 pub const fn args(&self) -> &'a [HfRpcArg]
 ```
 
-**Location:** `hf_net.rs:281`
+**Location:** `hf_net.rs:280`
 
 ---
 
@@ -12116,7 +12715,7 @@ A cursor over its arguments.
 pub fn reader(&self) -> RpcReader<'a>
 ```
 
-**Location:** `hf_net.rs:286`
+**Location:** `hf_net.rs:285`
 
 ---
 
@@ -12138,7 +12737,7 @@ argument is left over.
 pub struct RpcReader<'a>
 ```
 
-**Location:** `hf_net.rs:315`
+**Location:** `hf_net.rs:314`
 
 ---
 
@@ -12156,7 +12755,7 @@ The next argument as a `bool`.
 pub fn bool(&mut self) -> Option<bool>
 ```
 
-**Location:** `hf_net.rs:341`
+**Location:** `hf_net.rs:340`
 
 ---
 
@@ -12174,7 +12773,7 @@ The next argument as an `int`.
 pub fn int(&mut self) -> Option<i32>
 ```
 
-**Location:** `hf_net.rs:346`
+**Location:** `hf_net.rs:345`
 
 ---
 
@@ -12192,7 +12791,7 @@ The next argument as a `float`.
 pub fn float(&mut self) -> Option<f32>
 ```
 
-**Location:** `hf_net.rs:351`
+**Location:** `hf_net.rs:350`
 
 ---
 
@@ -12210,7 +12809,7 @@ The next argument as a `vector3`.
 pub fn vector3(&mut self) -> Option<[f32
 ```
 
-**Location:** `hf_net.rs:356`
+**Location:** `hf_net.rs:355`
 
 ---
 
@@ -12228,7 +12827,7 @@ The next argument as a `quaternion`.
 pub fn quaternion(&mut self) -> Option<[f32
 ```
 
-**Location:** `hf_net.rs:361`
+**Location:** `hf_net.rs:360`
 
 ---
 
@@ -12247,7 +12846,7 @@ outlives the event.
 pub fn string(&mut self) -> Option<String>
 ```
 
-**Location:** `hf_net.rs:367`
+**Location:** `hf_net.rs:366`
 
 ---
 
@@ -12265,7 +12864,7 @@ The next argument as a `u32`.
 pub fn u32(&mut self) -> Option<u32>
 ```
 
-**Location:** `hf_net.rs:379`
+**Location:** `hf_net.rs:378`
 
 ---
 
@@ -12283,7 +12882,7 @@ The next argument as an `id64` (a name hash).
 pub fn id64(&mut self) -> Option<u64>
 ```
 
-**Location:** `hf_net.rs:384`
+**Location:** `hf_net.rs:383`
 
 ---
 
@@ -12301,7 +12900,7 @@ The next argument as a `u64`.
 pub fn u64(&mut self) -> Option<u64>
 ```
 
-**Location:** `hf_net.rs:389`
+**Location:** `hf_net.rs:388`
 
 ---
 
@@ -12319,7 +12918,7 @@ The next argument as a `direction`.
 pub fn direction(&mut self) -> Option<[f32
 ```
 
-**Location:** `hf_net.rs:394`
+**Location:** `hf_net.rs:393`
 
 ---
 
@@ -12337,7 +12936,7 @@ The next argument as a `vector2`.
 pub fn vector2(&mut self) -> Option<[f32
 ```
 
-**Location:** `hf_net.rs:399`
+**Location:** `hf_net.rs:398`
 
 ---
 
@@ -12355,7 +12954,7 @@ The next argument as an array of at most `max` values, read by `read`.
 pub fn array<T>( &mut self, max: usize, mut read: impl FnMut(&mut Self) -> Option<T>, ) -> Option<Vec<T>>
 ```
 
-**Location:** `hf_net.rs:404`
+**Location:** `hf_net.rs:403`
 
 ---
 
@@ -12373,7 +12972,7 @@ Whether every argument was read.
 pub fn finish(&self) -> bool
 ```
 
-**Location:** `hf_net.rs:424`
+**Location:** `hf_net.rs:423`
 
 ---
 
@@ -12395,7 +12994,7 @@ when the message was queued.
 pub fn send(&self, to: u64, data: &[u8]) -> bool
 ```
 
-**Location:** `hf_net.rs:558`
+**Location:** `hf_net.rs:557`
 
 ---
 
@@ -12415,7 +13014,7 @@ An empty `value` removes the row. Returns `true` when set.
 pub fn share_set(&self, key: u64, value: &[u8]) -> bool
 ```
 
-**Location:** `hf_net.rs:576`
+**Location:** `hf_net.rs:575`
 
 ---
 
@@ -12435,7 +13034,7 @@ Returns `None` when the row is absent.
 pub fn share_get(&self, key: u64) -> Option<Vec<u8>>
 ```
 
-**Location:** `hf_net.rs:601`
+**Location:** `hf_net.rs:600`
 
 ---
 
@@ -12455,7 +13054,7 @@ Returns the key and value, or `None` past the last row.
 pub fn share_row(&self, index: u32) -> Option<(u64, Vec<u8>)>
 ```
 
-**Location:** `hf_net.rs:623`
+**Location:** `hf_net.rs:622`
 
 ---
 
@@ -12478,7 +13077,7 @@ Returns `true` when the listener was registered.
 pub fn on_message<F>(&self, callback: F) -> bool where F: FnMut(&HellForgeApi, MessageEvent<'_>) + Send + 'static,
 ```
 
-**Location:** `hf_net.rs:655`
+**Location:** `hf_net.rs:654`
 
 ---
 
@@ -12501,7 +13100,7 @@ Returns `true` when the listener was registered.
 pub fn on_share<F>(&self, callback: F) -> bool where F: FnMut(&HellForgeApi, ShareEvent<'_>) + Send + 'static,
 ```
 
-**Location:** `hf_net.rs:683`
+**Location:** `hf_net.rs:682`
 
 ---
 
@@ -12527,7 +13126,7 @@ does not have, or a loader older than SDK 17).
 pub fn rpc_listen<F>(&self, rpc: u32, priority: i32, callback: F) -> bool where F: FnMut(&HellForgeApi, &RpcEvent<'_>) -> RpcAction + Send + 'static,
 ```
 
-**Location:** `hf_net.rs:712`
+**Location:** `hf_net.rs:711`
 
 ---
 
@@ -12550,7 +13149,7 @@ the game thread. Returns `true` when sent.
 pub fn rpc_send(&self, rpc: u32, to: u64, args: &[RpcArg<'_>]) -> bool
 ```
 
-**Location:** `hf_net.rs:751`
+**Location:** `hf_net.rs:750`
 
 ---
 
@@ -12572,7 +13171,7 @@ an array longer than its RPC allows.
 pub fn rpc_send_message<M: RpcMessage>(&self, to: u64, message: &M) -> bool
 ```
 
-**Location:** `hf_net.rs:790`
+**Location:** `hf_net.rs:789`
 
 ---
 
@@ -12597,7 +13196,7 @@ Returns `true` when listening; `false` when refused.
 pub fn rpc_listen_message<M, F>(&self, priority: i32, callback: F) -> bool where M: RpcMessage + 'static, F: FnMut(&HellForgeApi, M) + Send + 'static,
 ```
 
-**Location:** `hf_net.rs:805`
+**Location:** `hf_net.rs:804`
 
 ---
 
