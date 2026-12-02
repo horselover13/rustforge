@@ -6,6 +6,7 @@ pub use rustforge_macros::hf_entry;
 // HellForge API
 pub mod hf_api;
 pub mod hf_component;
+pub mod hf_content;
 pub mod hf_customization;
 pub mod hf_functions;
 pub mod hf_globals;

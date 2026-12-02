@@ -4,9 +4,10 @@
 #![allow(dead_code)]
 
 use super::{HellForgeApi, util::cstring};
-use crate::rust_ffi::{
-    HfAbility, HfArc, HfBeam, HfBehaviour, HfContent, HfDamage, HfDifficulty, HfEntity,
-    HfExplosion, HfProjectile, HfStratagem, HfStratagemCategory, HfWeapon,
+use crate::hf_content::ContentBuffer;
+pub use crate::hf_content::{
+    Ability, Arc, Beam, Behaviour, Content, Damage, Difficulty, Entity, Explosion, Projectile,
+    Stratagem, StratagemCategory, Weapon,
 };
 
 impl HellForgeApi {
@@ -28,7 +29,7 @@ impl HellForgeApi {
     /// Adds a new arsenal weapon (call from `hellforge_mod_init`).
     ///
     /// Returns the new loadout id, or 0 on failure.
-    pub fn add_weapon(&self, weapon: &HfWeapon) -> u32 {
+    pub fn add_weapon(&self, weapon: &Weapon) -> u32 {
         if !self.supports(2) {
             return 0;
         }
@@ -36,8 +37,11 @@ impl HellForgeApi {
         let Some(add_weapon) = self.raw_api().add_weapon else {
             return 0;
         };
+        let Some(raw) = weapon.raw() else {
+            return 0;
+        };
 
-        unsafe { add_weapon(self.mod_handle(), weapon) }
+        unsafe { add_weapon(self.mod_handle(), &raw.raw) }
     }
 
     /// The entity resource of a weapon any mod added, for
@@ -57,7 +61,7 @@ impl HellForgeApi {
     /// Adds a new projectile type (call from `hellforge_mod_init`).
     ///
     /// Returns its `ProjectileType` (351 and up), or 0 on failure.
-    pub fn add_projectile(&self, projectile: &HfProjectile) -> u32 {
+    pub fn add_projectile(&self, projectile: &Projectile) -> u32 {
         if !self.supports(3) {
             return 0;
         }
@@ -65,8 +69,11 @@ impl HellForgeApi {
         let Some(add_projectile) = self.raw_api().add_projectile else {
             return 0;
         };
+        let Some(raw) = projectile.raw() else {
+            return 0;
+        };
 
-        unsafe { add_projectile(self.mod_handle(), projectile) }
+        unsafe { add_projectile(self.mod_handle(), &raw.raw) }
     }
 
     /// The settings row of a projectile a mod added, after
@@ -86,7 +93,7 @@ impl HellForgeApi {
     /// Adds a new explosion type (call from `hellforge_mod_init`).
     ///
     /// Returns its type (423 and up), or 0 on failure.
-    pub fn add_explosion(&self, explosion: &HfExplosion) -> u32 {
+    pub fn add_explosion(&self, explosion: &Explosion) -> u32 {
         if !self.supports(17) {
             return 0;
         }
@@ -94,8 +101,11 @@ impl HellForgeApi {
         let Some(add_explosion) = self.raw_api().add_explosion else {
             return 0;
         };
+        let Some(raw) = explosion.raw() else {
+            return 0;
+        };
 
-        unsafe { add_explosion(self.mod_handle(), explosion) }
+        unsafe { add_explosion(self.mod_handle(), &raw.raw) }
     }
 
     /// The `ExplosionSettings` row of an explosion type a mod added, after
@@ -117,7 +127,7 @@ impl HellForgeApi {
     /// Adds a new beam type (call from `hellforge_mod_init`).
     ///
     /// Returns its type (31 and up), or 0 on failure.
-    pub fn add_beam(&self, beam: &HfBeam) -> u32 {
+    pub fn add_beam(&self, beam: &Beam) -> u32 {
         if !self.supports(17) {
             return 0;
         }
@@ -125,8 +135,11 @@ impl HellForgeApi {
         let Some(add_beam) = self.raw_api().add_beam else {
             return 0;
         };
+        let Some(raw) = beam.raw() else {
+            return 0;
+        };
 
-        unsafe { add_beam(self.mod_handle(), beam) }
+        unsafe { add_beam(self.mod_handle(), &raw.raw) }
     }
 
     /// The `BeamSettings` row of a beam type a mod added, after
@@ -148,7 +161,7 @@ impl HellForgeApi {
     /// Adds a new arc type (call from `hellforge_mod_init`).
     ///
     /// Returns its type (17 and up), or 0 on failure.
-    pub fn add_arc(&self, arc: &HfArc) -> u32 {
+    pub fn add_arc(&self, arc: &Arc) -> u32 {
         if !self.supports(17) {
             return 0;
         }
@@ -156,8 +169,11 @@ impl HellForgeApi {
         let Some(add_arc) = self.raw_api().add_arc else {
             return 0;
         };
+        let Some(raw) = arc.raw() else {
+            return 0;
+        };
 
-        unsafe { add_arc(self.mod_handle(), arc) }
+        unsafe { add_arc(self.mod_handle(), &raw.raw) }
     }
 
     /// The `ArcSettings` row of an arc type a mod added, after
@@ -180,7 +196,7 @@ impl HellForgeApi {
     /// projectiles that deal it).
     ///
     /// Returns its id (650 and up), or 0 on failure.
-    pub fn add_damage(&self, damage: &HfDamage) -> u32 {
+    pub fn add_damage(&self, damage: &Damage) -> u32 {
         if !self.supports(3) {
             return 0;
         }
@@ -188,8 +204,11 @@ impl HellForgeApi {
         let Some(add_damage) = self.raw_api().add_damage else {
             return 0;
         };
+        let Some(raw) = damage.raw() else {
+            return 0;
+        };
 
-        unsafe { add_damage(self.mod_handle(), damage) }
+        unsafe { add_damage(self.mod_handle(), &raw.raw) }
     }
 
     /// The `DamageInfo` row of a damage type a mod added, after
@@ -225,7 +244,7 @@ impl HellForgeApi {
     /// Adds a new stratagem (call from `hellforge_mod_init`).
     ///
     /// Returns its `StratagemType` (150 and up), or 0 on failure.
-    pub fn add_stratagem(&self, stratagem: &HfStratagem) -> u32 {
+    pub fn add_stratagem(&self, stratagem: &Stratagem) -> u32 {
         if !self.supports(4) {
             return 0;
         }
@@ -233,8 +252,11 @@ impl HellForgeApi {
         let Some(add_stratagem) = self.raw_api().add_stratagem else {
             return 0;
         };
+        let Some(raw) = stratagem.raw() else {
+            return 0;
+        };
 
-        unsafe { add_stratagem(self.mod_handle(), stratagem) }
+        unsafe { add_stratagem(self.mod_handle(), &raw.raw) }
     }
 
     /// The settings row of a stratagem a mod added, once the game has loaded
@@ -254,7 +276,7 @@ impl HellForgeApi {
     /// Adds a new entity (call from `hellforge_mod_init`).
     ///
     /// Returns its resource id, or 0 on failure.
-    pub fn add_entity(&self, entity: &HfEntity) -> u64 {
+    pub fn add_entity(&self, entity: &Entity) -> u64 {
         if !self.supports(4) {
             return 0;
         }
@@ -262,14 +284,17 @@ impl HellForgeApi {
         let Some(add_entity) = self.raw_api().add_entity else {
             return 0;
         };
+        let Some(raw) = entity.raw() else {
+            return 0;
+        };
 
-        unsafe { add_entity(self.mod_handle(), entity) }
+        unsafe { add_entity(self.mod_handle(), &raw.raw) }
     }
 
     /// Adds a new behaviour (call from `hellforge_mod_init`).
     ///
     /// Returns its id (694 and up), or 0 on failure.
-    pub fn add_behaviour(&self, behaviour: &HfBehaviour) -> u32 {
+    pub fn add_behaviour(&self, behaviour: &Behaviour) -> u32 {
         if !self.supports(4) {
             return 0;
         }
@@ -277,14 +302,15 @@ impl HellForgeApi {
         let Some(add_behaviour) = self.raw_api().add_behaviour else {
             return 0;
         };
+        let raw = behaviour.raw();
 
-        unsafe { add_behaviour(self.mod_handle(), behaviour) }
+        unsafe { add_behaviour(self.mod_handle(), &raw.raw) }
     }
 
     /// Adds difficulty level 11 (call from `hellforge_mod_init`).
     ///
     /// Returns 11, or 0 on failure.
-    pub fn add_difficulty(&self, difficulty: &HfDifficulty) -> u32 {
+    pub fn add_difficulty(&self, difficulty: &Difficulty) -> u32 {
         if !self.supports(5) {
             return 0;
         }
@@ -292,8 +318,11 @@ impl HellForgeApi {
         let Some(add_difficulty) = self.raw_api().add_difficulty else {
             return 0;
         };
+        let Some(raw) = difficulty.raw() else {
+            return 0;
+        };
 
-        unsafe { add_difficulty(self.mod_handle(), difficulty) }
+        unsafe { add_difficulty(self.mod_handle(), &raw.raw) }
     }
 
     /// The settings row of a difficulty level once HellForge has moved the
@@ -313,7 +342,7 @@ impl HellForgeApi {
     /// Adds a new ability (call from `hellforge_mod_init`).
     ///
     /// Returns its id (2868 and up), or 0 on failure.
-    pub fn add_ability(&self, ability: &HfAbility) -> u32 {
+    pub fn add_ability(&self, ability: &Ability) -> u32 {
         if !self.supports(7) {
             return 0;
         }
@@ -321,15 +350,18 @@ impl HellForgeApi {
         let Some(add_ability) = self.raw_api().add_ability else {
             return 0;
         };
+        let Some(raw) = ability.raw() else {
+            return 0;
+        };
 
-        unsafe { add_ability(self.mod_handle(), ability) }
+        unsafe { add_ability(self.mod_handle(), &raw.raw) }
     }
 
     /// Adds a stratagem selection-screen heading (call from
     /// `hellforge_mod_init`, before its stratagems).
     ///
     /// Returns the category handle, or 0 on failure.
-    pub fn add_stratagem_category(&self, category: &HfStratagemCategory) -> u32 {
+    pub fn add_stratagem_category(&self, category: &StratagemCategory) -> u32 {
         if !self.supports(8) {
             return 0;
         }
@@ -337,8 +369,11 @@ impl HellForgeApi {
         let Some(add_category) = self.raw_api().add_stratagem_category else {
             return 0;
         };
+        let Some(raw) = category.raw() else {
+            return 0;
+        };
 
-        unsafe { add_category(self.mod_handle(), category) }
+        unsafe { add_category(self.mod_handle(), &raw.raw) }
     }
 
     /// Finds content by kind and name.
@@ -365,16 +400,16 @@ impl HellForgeApi {
     /// The `index`-th piece of content mods added.
     ///
     /// Returns `None` past the last piece, or when the loader is too old.
-    pub fn content(&self, index: u32) -> Option<HfContent> {
+    pub fn content(&self, index: u32) -> Option<Content> {
         if !self.supports(7) {
             return None;
         }
 
         let content = self.raw_api().content?;
-        let mut out: HfContent = unsafe { std::mem::zeroed() };
-        out.size = std::mem::size_of::<HfContent>() as u32;
+        let mut out = ContentBuffer::new();
 
-        (unsafe { content(self.mod_handle(), index, &mut out) } != 0).then_some(out)
+        (unsafe { content(self.mod_handle(), index, out.as_mut_ptr()) } != 0)
+            .then(|| out.into_content())
     }
 
     /// Replaces a settings row's bytes with another row's, live.
