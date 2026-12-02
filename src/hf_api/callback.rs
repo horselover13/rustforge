@@ -1,3 +1,5 @@
+// Load-event callbacks: `HfApi::on` and the events it delivers.
+
 use super::{HF_API, HellForgeApi};
 use crate::rust_ffi::{
     HfEvent, HfEvent_HF_EVENT_ENTITIES_READY, HfEvent_HF_EVENT_GAME_LOADED,
@@ -65,6 +67,16 @@ impl Event {
             other => Event::Other(other),
         }
     }
+
+    /// The SDK that added the event, or `None` for an unknown raw value.
+    const fn min_sdk(self) -> Option<u32> {
+        match self {
+            Event::GameLoaded | Event::NetworkReady | Event::EntitiesReady => Some(1),
+            Event::ProjectilesReady => Some(3),
+            Event::ModsChanged | Event::SessionEnd => Some(16),
+            Event::Other(_) => None,
+        }
+    }
 }
 
 impl fmt::Display for Event {
@@ -88,6 +100,8 @@ pub enum CallbackError {
     NotInitialized,
     /// This loader does not expose `HfApi::on`.
     Unsupported,
+    /// The loader predates the SDK that added this event.
+    TooOld(u32),
     /// The loader refused the registration and returned this status code.
     Refused(i32),
 }
@@ -99,11 +113,11 @@ impl fmt::Display for CallbackError {
             CallbackError::Unsupported => {
                 f.write_str("this HellForge loader does not support on()")
             }
+            CallbackError::TooOld(sdk) => {
+                write!(f, "this HellForge loader is older than SDK {sdk}")
+            }
             CallbackError::Refused(code) => {
-                // this one specifically returns std::result::Result
                 write!(f, "HellForge refused the callback (status {code})")
-                    .expect("Failed to write");
-                Ok(())
             }
         }
     }
@@ -137,32 +151,39 @@ where
 
     let event = Event::from_raw(raw_event);
     if catch_unwind(AssertUnwindSafe(|| callback(api, event))).is_err() {
-        // Do not let a panic unwind into the loader's C++ frames. The panic hook has
-        // already printed the panic itself; there is no safe API to log through here
-        // without allocating a C string and risking re-entrancy.
-        eprintln!("rustforge: callback for {event} panicked");
+        // Do not let a panic unwind into the loader's C++ frames. The panic hook
+        // has already logged the reason.
+        api.log(&format!("rustforge: callback for {event} panicked"));
     }
 }
 
 impl HellForgeApi {
-    /// Registers `callback` to run when `event` occurs.
+    /// Registers `callback` to run when `event` occurs, at once if it already did.
     ///
     /// The callback runs on the loader's thread, so it must be `Send`. It may run
     /// more than once for events that can repeat (`EntitiesReady`, `ModsChanged`).
     /// The loader revokes callbacks when the mod is unloaded; the closure itself is
     /// owned by the loader for the rest of the session, so one registered for an
     /// event that never fires is not reclaimed until the DLL is unloaded.
+    ///
+    /// Returns [`CallbackError::TooOld`] when the loader predates the event's SDK.
     pub fn on<F>(&self, event: Event, callback: F) -> Result<(), CallbackError>
     where
         F: FnMut(&HellForgeApi, Event) + Send + 'static,
     {
+        if let Some(required) = event.min_sdk()
+            && !self.supports(required)
+        {
+            return Err(CallbackError::TooOld(required));
+        }
+
         unsafe {
             let c_api = &*self.c_api.ptr();
             let on_fn = c_api.on.ok_or(CallbackError::Unsupported)?;
 
             let user = Box::into_raw(Box::new(Mutex::new(callback))) as *mut c_void;
             let status = on_fn(
-                self.hf_mod.ptr() as *mut HfMod,
+                self.mod_handle(),
                 event.as_raw(),
                 Some(trampoline::<F>),
                 user,
@@ -240,4 +261,67 @@ where
         .get()
         .ok_or(CallbackError::NotInitialized)?
         .on(event, callback)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const ALL: [Event; 6] = [
+        Event::GameLoaded,
+        Event::NetworkReady,
+        Event::EntitiesReady,
+        Event::ProjectilesReady,
+        Event::ModsChanged,
+        Event::SessionEnd,
+    ];
+
+    #[test]
+    fn events_match_the_header_values() {
+        assert_eq!(
+            ALL.map(Event::as_raw),
+            [1, 2, 3, 4, 5, 6],
+            "HfEvent values must match hellforge_mod.h"
+        );
+    }
+
+    #[test]
+    fn events_round_trip_their_raw_values() {
+        for event in ALL {
+            assert_eq!(Event::from_raw(event.as_raw()), event);
+        }
+    }
+
+    #[test]
+    fn unknown_events_are_preserved() {
+        assert_eq!(Event::from_raw(99), Event::Other(99));
+        assert_eq!(Event::Other(99).as_raw(), 99);
+    }
+
+    #[test]
+    fn event_sdk_versions_match_the_header() {
+        assert_eq!(Event::GameLoaded.min_sdk(), Some(1));
+        assert_eq!(Event::ProjectilesReady.min_sdk(), Some(3));
+        assert_eq!(Event::ModsChanged.min_sdk(), Some(16));
+        assert_eq!(Event::SessionEnd.min_sdk(), Some(16));
+        assert_eq!(Event::Other(99).min_sdk(), None);
+    }
+
+    #[test]
+    fn events_display_their_name() {
+        assert_eq!(Event::GameLoaded.to_string(), "GameLoaded");
+        assert_eq!(Event::Other(99).to_string(), "Other(99)");
+    }
+
+    #[test]
+    fn errors_display_their_cause() {
+        assert_eq!(
+            CallbackError::Refused(7).to_string(),
+            "HellForge refused the callback (status 7)"
+        );
+        assert_eq!(
+            CallbackError::TooOld(16).to_string(),
+            "this HellForge loader is older than SDK 16"
+        );
+    }
 }

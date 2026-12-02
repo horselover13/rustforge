@@ -1,3 +1,5 @@
+// Raw memory reads and writes, module addresses, and byte patterns.
+
 #![allow(dead_code)]
 
 use super::{HellForgeApi, util::cstring};
@@ -45,7 +47,6 @@ impl HellForgeApi {
         unsafe { write(address, data_ptr, data.len()) == 0 }
     }
 
-
     /// # Safety
     ///
     /// You need to know where are you writing and what you're doing
@@ -57,6 +58,7 @@ impl HellForgeApi {
         unsafe { write_u32_if(self.mod_handle(), address, expect, value) == 0 }
     }
 
+    /// Reads a u32 value from memory address.
     pub fn read_u32(&self, addr: usize) -> Option<u32> {
         let mut buffer = [0u8; 4];
         if self.read(addr, &mut buffer) {

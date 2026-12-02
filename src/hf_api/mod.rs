@@ -64,6 +64,7 @@ fn setup_panic_hook() {
 }
 
 // is passed down to LITERALLY every function of HfApi, just a wrapper for the raw pointer to HfMod
+/// The opaque `HfMod*` the C API expects on every call.
 #[derive(Debug)]
 pub struct HfModPtr(*mut HfMod);
 
@@ -83,6 +84,7 @@ impl HfModPtr {
     }
 }
 
+/// The loader's `HfApi` function table.
 #[derive(Debug)]
 pub struct HfApiPtr(*const HfApi);
 
@@ -102,6 +104,8 @@ impl HfApiPtr {
     }
 }
 
+/// The installed HellForge API: the SDK version, the loader's table, and the
+/// mod handle every call needs.
 #[derive(Debug)]
 pub struct HellForgeApi {
     version: u32,     // API version, specifically u32, directly taken from C bindgen'd value

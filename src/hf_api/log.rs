@@ -4,14 +4,19 @@
 
 use super::HellForgeApi;
 use super::util::string_from_ptr_or_empty;
-use crate::rust_ffi::HfMod;
 use std::ffi::CString;
 
 impl HellForgeApi {
+    /// Writes `msg` to the mod's own log in the session folder.
+    ///
+    /// A `%` in the message is logged as text, not read as a format directive.
     pub fn log(&self, msg: &str) {
         self.log_line(msg);
     }
 
+    /// Writes an already-formatted `msg` to the mod's log.
+    ///
+    /// This is [`log`](Self::log); the name marks a message built with `format!`.
     pub fn log_fmt(&self, msg: &str) {
         self.log_line(msg);
     }
@@ -24,35 +29,27 @@ impl HellForgeApi {
             return;
         };
 
-        unsafe {
-            let api = &*self.c_api.0;
-            if let Some(log_fn) = api.log.as_ref() {
-                (log_fn)(
-                    self.hf_mod.ptr() as *mut HfMod,
-                    c"%s".as_ptr(),
-                    c_msg.as_ptr(),
-                );
-            } else {
-                eprintln!("[HellForge] {}", msg);
-            }
+        let api = self.raw_api();
+        if let Some(log_fn) = api.log.as_ref() {
+            unsafe { (log_fn)(self.mod_handle(), c"%s".as_ptr(), c_msg.as_ptr()) };
+        } else {
+            eprintln!("[HellForge] {}", msg);
         }
     }
 
+    /// The supported game build (`"25480438"`), or `""` when unknown.
     pub fn get_build(&self) -> String {
-        unsafe {
-            let c_api = &*self.c_api.0;
+        let Some(build_fn) = self.raw_api().build_id else {
+            return String::new();
+        };
 
-            if let Some(build_fn) = c_api.build_id.as_ref() {
-                let c_build_id = build_fn();
-                use std::ffi::CStr;
-                if c_build_id.is_null() {
-                    String::new()
-                } else {
-                    CStr::from_ptr(c_build_id).to_string_lossy().to_string()
-                }
-            } else {
-                String::new()
-            }
+        let c_build_id = unsafe { build_fn() };
+        if c_build_id.is_null() {
+            String::new()
+        } else {
+            unsafe { std::ffi::CStr::from_ptr(c_build_id) }
+                .to_string_lossy()
+                .into_owned()
         }
     }
 

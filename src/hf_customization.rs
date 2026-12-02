@@ -26,11 +26,15 @@ impl HellForgeApi {
     /// Adds a new weapon attachment (call from `hellforge_mod_init`, after the
     /// weapons it names).
     ///
-    /// `attachment` is a zeroed [`HfAttachment`] whose `size` is set. Returns
-    /// the new item's id (1 and up), or 0 on failure.
+    /// Returns the new item's id (1 and up), or 0 on failure.
     ///
-    /// Prefer [`Attachment`], which fills the struct and its strings for you.
-    pub fn add_attachment(&self, attachment: &HfAttachment) -> u32 {
+    /// Prefer [`Attachment`], which fills the struct, its strings and its
+    /// weapon array.
+    ///
+    /// # Safety
+    /// `attachment` must be a zeroed `HfAttachment` whose `size` is set, and
+    /// every pointer it sets must stay valid for the call.
+    pub unsafe fn add_attachment(&self, attachment: &HfAttachment) -> u32 {
         if !self.supports(17) {
             return 0;
         }
@@ -44,11 +48,14 @@ impl HellForgeApi {
 
     /// Adds a new pattern (call from `hellforge_mod_init`).
     ///
-    /// `pattern` is a zeroed [`HfPattern`] whose `size` is set. Returns the
-    /// pattern's id (1 and up), or 0 on failure.
+    /// Returns the pattern's id (1 and up), or 0 on failure.
     ///
-    /// Prefer [`Pattern`], which fills the struct and its arrays for you.
-    pub fn add_pattern(&self, pattern: &HfPattern) -> u32 {
+    /// Prefer [`Pattern`], which fills the struct, its strings and its arrays.
+    ///
+    /// # Safety
+    /// `pattern` must be a zeroed `HfPattern` whose `size` is set, and every
+    /// pointer it sets must stay valid for the call.
+    pub unsafe fn add_pattern(&self, pattern: &HfPattern) -> u32 {
         if !self.supports(18) {
             return 0;
         }
@@ -121,7 +128,8 @@ impl Attachment {
             return 0;
         }
 
-        self.raw().map_or(0, |raw| api.add_attachment(&raw.raw))
+        self.raw()
+            .map_or(0, |raw| unsafe { api.add_attachment(&raw.raw) })
     }
 
     fn valid(&self) -> bool {
@@ -261,7 +269,8 @@ impl Pattern {
             return 0;
         }
 
-        self.raw().map_or(0, |raw| api.add_pattern(&raw.raw))
+        self.raw()
+            .map_or(0, |raw| unsafe { api.add_pattern(&raw.raw) })
     }
 
     fn valid(&self) -> bool {
