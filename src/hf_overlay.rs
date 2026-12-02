@@ -10,8 +10,7 @@
 use crate::hf_api::{HF_API, HellForgeApi, util::cstring};
 use crate::rust_ffi::{
     HF_ALIGN_CENTRE, HF_ALIGN_LEFT, HF_ALIGN_RIGHT, HF_FACE_BODY, HF_FACE_TITLE, HF_MOUSE_LEFT,
-    HF_MOUSE_MIDDLE, HF_MOUSE_RIGHT, HF_SCREEN_MODAL, HfColour, HfDraw, HfImage, HfInput, HfPoint,
-    HfRect, HfScreen,
+    HF_MOUSE_MIDDLE, HF_MOUSE_RIGHT, HF_SCREEN_MODAL, HfColour, HfDraw, HfImage, HfInput, HfScreen,
 };
 use std::ffi::c_void;
 use std::os::raw::{c_char, c_int};
@@ -19,10 +18,42 @@ use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::sync::Mutex;
 
 /// A point in screen units.
-pub type Point = HfPoint;
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+#[repr(C)]
+pub struct Point {
+    /// The x coordinate.
+    pub x: f32,
+    /// The y coordinate.
+    pub y: f32,
+}
 
-/// A rectangle in screen units.
-pub type Rect = HfRect;
+impl Point {
+    /// A point at `x`, `y`.
+    pub const fn new(x: f32, y: f32) -> Self {
+        Point { x, y }
+    }
+}
+
+/// A rectangle in screen units, from `(x0, y0)` to `(x1, y1)`.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+#[repr(C)]
+pub struct Rect {
+    /// The left edge.
+    pub x0: f32,
+    /// The top edge.
+    pub y0: f32,
+    /// The right edge.
+    pub x1: f32,
+    /// The bottom edge.
+    pub y1: f32,
+}
+
+impl Rect {
+    /// A rectangle with the given edges.
+    pub const fn new(x0: f32, y0: f32, x1: f32, y1: f32) -> Self {
+        Rect { x0, y0, x1, y1 }
+    }
+}
 
 /// A colour as the C SDK's `HfColour`: `HF_RGBA(r, g, b, a)`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -134,7 +165,7 @@ impl InputState {
     ///
     /// Only fields the host's `size` covers are read; the rest are defaults,
     /// so a newer Rust binding can run on an older host.
-    pub fn from_ffi(input: &HfInput) -> Self {
+    pub(crate) fn from_ffi(input: &HfInput) -> Self {
         // SAFETY: `input` is a live reference, so its first `size` bytes (the
         // field itself) are readable.
         unsafe { Self::from_ptr(input) }
@@ -832,7 +863,25 @@ impl HellForgeApi {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::rust_ffi::{HfPoint, HfRect};
     use std::mem::{offset_of, size_of};
+
+    #[test]
+    fn points_and_rects_match_the_header() {
+        assert_eq!(size_of::<Point>(), size_of::<HfPoint>());
+        assert_eq!(size_of::<Rect>(), size_of::<HfRect>());
+        assert_eq!(offset_of!(Rect, x1), offset_of!(HfRect, x1));
+        assert_eq!(Point::new(1.0, 2.0), Point { x: 1.0, y: 2.0 });
+        assert_eq!(
+            Rect::new(1.0, 2.0, 3.0, 4.0),
+            Rect {
+                x0: 1.0,
+                y0: 2.0,
+                x1: 3.0,
+                y1: 4.0
+            }
+        );
+    }
 
     #[test]
     fn colour_round_trips() {

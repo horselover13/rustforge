@@ -248,6 +248,467 @@ pub unsafe fn fn_at<F>(&self, offset: usize) -> F
 
 ## File: `hf_api/actions.rs`
 
+### STRUCT: `LimbState`
+
+**Documentation:**
+
+```
+A Helldiver's limb now (`limb_state`).
+```
+
+**Signature:**
+
+```rust
+pub struct LimbState
+```
+
+**Location:** `actions.rs:12`
+
+---
+
+### STRUCT: `PelicanCall`
+
+**Documentation:**
+
+```
+A transport Pelican called in (`spawn_pelican`).
+
+It flies in from the approach point, hovers over the position and leaves
+after [`hover_seconds`](Self::hover_seconds) once released (0: at once).
+Host; solo for the hover.
+```
+
+**Signature:**
+
+```rust
+pub struct PelicanCall
+```
+
+**Location:** `actions.rs:37`
+
+---
+
+### FUNCTION: `new`
+
+**Documentation:**
+
+```
+A call hovering over `position`.
+```
+
+**Signature:**
+
+```rust
+pub fn new(position: [f32
+```
+
+**Location:** `actions.rs:53`
+
+---
+
+### FUNCTION: `hover_seconds`
+
+**Documentation:**
+
+```
+How long it hovers after release, 0 .. 120.
+```
+
+**Signature:**
+
+```rust
+pub fn hover_seconds(mut self, seconds: f32) -> Self
+```
+
+**Location:** `actions.rs:64`
+
+---
+
+### FUNCTION: `approach_distance`
+
+**Documentation:**
+
+```
+How far back it starts; 0 is 250 m.
+```
+
+**Signature:**
+
+```rust
+pub fn approach_distance(mut self, metres: f32) -> Self
+```
+
+**Location:** `actions.rs:70`
+
+---
+
+### FUNCTION: `approach_height`
+
+**Documentation:**
+
+```
+How high it starts; 0 is 80 m.
+```
+
+**Signature:**
+
+```rust
+pub fn approach_height(mut self, metres: f32) -> Self
+```
+
+**Location:** `actions.rs:76`
+
+---
+
+### FUNCTION: `facing`
+
+**Documentation:**
+
+```
+Its heading (x, y); `[0, 0]` is from the local Helldiver towards the
+position.
+```
+
+**Signature:**
+
+```rust
+pub fn facing(mut self, facing: [f32
+```
+
+**Location:** `actions.rs:83`
+
+---
+
+### STRUCT: `ShotRule`
+
+**Documentation:**
+
+```
+A shot rule (`modify_shots`): this machine's player's own shots of one
+projectile type, fired by the listed weapons.
+
+Each shot is changed once, as it leaves; other weapons firing the same
+projectile stay as they are. Without `HF_SHOT_MULTIPLAYER` only in a solo
+game.
+```
+
+**Signature:**
+
+```rust
+pub struct ShotRule
+```
+
+**Location:** `actions.rs:107`
+
+---
+
+### FUNCTION: `new`
+
+**Documentation:**
+
+```
+A rule for `projectile` with every multiplier unchanged.
+```
+
+**Signature:**
+
+```rust
+pub fn new(projectile: u32) -> Self
+```
+
+**Location:** `actions.rs:128`
+
+---
+
+### FUNCTION: `sources`
+
+**Documentation:**
+
+```
+The weapons it applies to; empty means any of the player's.
+```
+
+**Signature:**
+
+```rust
+pub fn sources<I>(mut self, sources: I) -> Self where I: IntoIterator<Item = u64>,
+```
+
+**Location:** `actions.rs:142`
+
+---
+
+### FUNCTION: `damage`
+
+**Documentation:**
+
+```
+Damage multiplier, 1 for unchanged.
+```
+
+**Signature:**
+
+```rust
+pub fn damage(mut self, multiplier: f32) -> Self
+```
+
+**Location:** `actions.rs:151`
+
+---
+
+### FUNCTION: `armor_penetration`
+
+**Documentation:**
+
+```
+Armor-penetration multiplier, 1 for unchanged.
+```
+
+**Signature:**
+
+```rust
+pub fn armor_penetration(mut self, multiplier: f32) -> Self
+```
+
+**Location:** `actions.rs:157`
+
+---
+
+### FUNCTION: `speed`
+
+**Documentation:**
+
+```
+Speed multiplier, 1 for unchanged.
+```
+
+**Signature:**
+
+```rust
+pub fn speed(mut self, multiplier: f32) -> Self
+```
+
+**Location:** `actions.rs:163`
+
+---
+
+### FUNCTION: `gravity`
+
+**Documentation:**
+
+```
+Gravity multiplier, 1 for unchanged.
+```
+
+**Signature:**
+
+```rust
+pub fn gravity(mut self, multiplier: f32) -> Self
+```
+
+**Location:** `actions.rs:169`
+
+---
+
+### FUNCTION: `drag`
+
+**Documentation:**
+
+```
+Drag multiplier, 1 for unchanged.
+```
+
+**Signature:**
+
+```rust
+pub fn drag(mut self, multiplier: f32) -> Self
+```
+
+**Location:** `actions.rs:175`
+
+---
+
+### FUNCTION: `flags`
+
+**Documentation:**
+
+```
+`HF_SHOT_MULTIPLAYER`.
+```
+
+**Signature:**
+
+```rust
+pub fn flags(mut self, flags: u32) -> Self
+```
+
+**Location:** `actions.rs:181`
+
+---
+
+### STRUCT: `Homing`
+
+**Documentation:**
+
+```
+A homing rule (`homing`): this machine's player's own shots of one
+projectile type, fired by the listed weapons.
+```
+
+**Signature:**
+
+```rust
+pub struct Homing
+```
+
+**Location:** `actions.rs:224`
+
+---
+
+### FUNCTION: `new`
+
+**Documentation:**
+
+```
+A homing rule for `projectile`; set its ranges before using it.
+```
+
+**Signature:**
+
+```rust
+pub fn new(projectile: u32) -> Self
+```
+
+**Location:** `actions.rs:245`
+
+---
+
+### FUNCTION: `sources`
+
+**Documentation:**
+
+```
+The weapons it applies to; empty means any of the player's.
+```
+
+**Signature:**
+
+```rust
+pub fn sources<I>(mut self, sources: I) -> Self where I: IntoIterator<Item = u64>,
+```
+
+**Location:** `actions.rs:259`
+
+---
+
+### FUNCTION: `turn_rate`
+
+**Documentation:**
+
+```
+Degrees a second, 1 .. 1440.
+```
+
+**Signature:**
+
+```rust
+pub fn turn_rate(mut self, degrees: f32) -> Self
+```
+
+**Location:** `actions.rs:268`
+
+---
+
+### FUNCTION: `cone`
+
+**Documentation:**
+
+```
+The half-angle it looks for targets in, 1 .. 180 degrees.
+```
+
+**Signature:**
+
+```rust
+pub fn cone(mut self, degrees: f32) -> Self
+```
+
+**Location:** `actions.rs:274`
+
+---
+
+### FUNCTION: `range`
+
+**Documentation:**
+
+```
+Metres, 1 .. 500.
+```
+
+**Signature:**
+
+```rust
+pub fn range(mut self, metres: f32) -> Self
+```
+
+**Location:** `actions.rs:280`
+
+---
+
+### FUNCTION: `arm_distance`
+
+**Documentation:**
+
+```
+Metres flown before it steers, 0 .. 100.
+```
+
+**Signature:**
+
+```rust
+pub fn arm_distance(mut self, metres: f32) -> Self
+```
+
+**Location:** `actions.rs:286`
+
+---
+
+### FUNCTION: `aim_height`
+
+**Documentation:**
+
+```
+Metres above the target's root, -5 .. 10.
+```
+
+**Signature:**
+
+```rust
+pub fn aim_height(mut self, metres: f32) -> Self
+```
+
+**Location:** `actions.rs:292`
+
+---
+
+### FUNCTION: `flags`
+
+**Documentation:**
+
+```
+`HF_SHOT_MULTIPLAYER`, `HF_HOMING_*`.
+```
+
+**Signature:**
+
+```rust
+pub fn flags(mut self, flags: u32) -> Self
+```
+
+**Location:** `actions.rs:298`
+
+---
+
 ### FUNCTION: `heal`
 
 **Documentation:**
@@ -264,7 +725,7 @@ Returns `HF_ACT_*`, or 0 when refused.
 pub fn heal(&self, amount: f32) -> u32
 ```
 
-**Location:** `actions.rs:13`
+**Location:** `actions.rs:341`
 
 ---
 
@@ -284,7 +745,7 @@ Returns `HF_ACT_*`, or 0 when refused.
 pub fn heal_limb(&self, limb: u32) -> u32
 ```
 
-**Location:** `actions.rs:28`
+**Location:** `actions.rs:356`
 
 ---
 
@@ -304,7 +765,7 @@ Returns `HF_ACT_*`, or 0 when refused.
 pub fn injure(&self, limb: u32, damage: i32) -> u32
 ```
 
-**Location:** `actions.rs:43`
+**Location:** `actions.rs:371`
 
 ---
 
@@ -321,10 +782,10 @@ Returns `None` when the state cannot be read.
 **Signature:**
 
 ```rust
-pub fn limb_state(&self, entity: u32, limb: u32) -> Option<HfLimbState>
+pub fn limb_state(&self, entity: u32, limb: u32) -> Option<LimbState>
 ```
 
-**Location:** `actions.rs:58`
+**Location:** `actions.rs:386`
 
 ---
 
@@ -345,7 +806,7 @@ when refused.
 pub fn apply_status(&self, entity: u32, status: u32, buildup: f32) -> u32
 ```
 
-**Location:** `actions.rs:73`
+**Location:** `actions.rs:402`
 
 ---
 
@@ -366,7 +827,7 @@ Each part is capped at 25 and the result at 50. Returns `HF_ACT_*`, or
 pub fn add_velocity(&self, delta: [f32
 ```
 
-**Location:** `actions.rs:89`
+**Location:** `actions.rs:418`
 
 ---
 
@@ -386,7 +847,7 @@ Returns `HF_ACT_*`, or 0 when refused.
 pub fn resupply_from_pack(&self) -> u32
 ```
 
-**Location:** `actions.rs:104`
+**Location:** `actions.rs:433`
 
 ---
 
@@ -406,7 +867,7 @@ Returns `HF_ACT_*`, or 0 when refused.
 pub fn spawn_explosion(&self, explosion_type: u32, position: [f32
 ```
 
-**Location:** `actions.rs:119`
+**Location:** `actions.rs:448`
 
 ---
 
@@ -426,7 +887,7 @@ Returns `HF_ACT_*`, or 0 when refused.
 pub fn spawn_projectile( &self, projectile_type: u32, position: [f32
 ```
 
-**Location:** `actions.rs:134`
+**Location:** `actions.rs:463`
 
 ---
 
@@ -446,7 +907,7 @@ Returns `HF_ACT_*`, or 0 when refused.
 pub fn credit_to_player(&self, entity: u32) -> u32
 ```
 
-**Location:** `actions.rs:161`
+**Location:** `actions.rs:490`
 
 ---
 
@@ -466,7 +927,7 @@ Returns `HF_ACT_*`, or 0 when refused.
 pub fn freeze_mission_timer(&self, frozen: bool) -> u32
 ```
 
-**Location:** `actions.rs:176`
+**Location:** `actions.rs:505`
 
 ---
 
@@ -484,10 +945,10 @@ waiting (try again on the next click).
 **Signature:**
 
 ```rust
-pub fn spawn_pelican(&self, call: &HfPelicanCall) -> Option<u32>
+pub fn spawn_pelican(&self, call: &PelicanCall) -> Option<u32>
 ```
 
-**Location:** `actions.rs:192`
+**Location:** `actions.rs:521`
 
 ---
 
@@ -504,10 +965,10 @@ Returns the rule id (1 and up), or 0 when refused.
 **Signature:**
 
 ```rust
-pub fn modify_shots(&self, rule: &HfShotRule) -> u32
+pub fn modify_shots(&self, rule: &ShotRule) -> u32
 ```
 
-**Location:** `actions.rs:207`
+**Location:** `actions.rs:537`
 
 ---
 
@@ -524,10 +985,10 @@ Returns the rule id (1 and up), or 0 when refused.
 **Signature:**
 
 ```rust
-pub fn homing(&self, rule: &HfHoming) -> u32
+pub fn homing(&self, rule: &Homing) -> u32
 ```
 
-**Location:** `actions.rs:222`
+**Location:** `actions.rs:553`
 
 ---
 
@@ -548,7 +1009,7 @@ rule.
 pub fn stop_shots(&self, id: u32) -> bool
 ```
 
-**Location:** `actions.rs:238`
+**Location:** `actions.rs:570`
 
 ---
 
@@ -1252,6 +1713,1381 @@ pub fn copy_row(&self, table: &str, row: u64, from: u64, offset: u32, size: u32)
 
 ## File: `hf_api/entity.rs`
 
+### STRUCT: `Field`
+
+**Documentation:**
+
+```
+A named field of a component record.
+
+The component and field are checked when the mod compiles; the loader
+checks the field against the layout it has for this game build and reports
+one it does not know instead of writing anything.
+```
+
+**Signature:**
+
+```rust
+pub struct Field
+```
+
+**Location:** `entity.rs:26`
+
+---
+
+### FUNCTION: `new`
+
+**Documentation:**
+
+```
+A field of `component` at `offset`, of `size` bytes and type `type_`.
+```
+
+**Signature:**
+
+```rust
+pub fn new( component: impl Into<String>, layout: u32, offset: u16, size: u16, type_: u32, ) -> Self
+```
+
+**Location:** `entity.rs:43`
+
+---
+
+### FUNCTION: `line`
+
+**Documentation:**
+
+```
+The mod's source line, for messages.
+```
+
+**Signature:**
+
+```rust
+pub fn line(mut self, line: u32) -> Self
+```
+
+**Location:** `entity.rs:61`
+
+---
+
+### STRUCT: `LiveValue`
+
+**Documentation:**
+
+```
+A field as `get_live` or `get_stat` reads it.
+
+The base is the field without live edits and without the Local Stats mod's
+change: another mod's value, else the game's own.
+```
+
+**Signature:**
+
+```rust
+pub struct LiveValue
+```
+
+**Location:** `entity.rs:184`
+
+---
+
+### STRUCT: `CopyField`
+
+**Documentation:**
+
+```
+A field another entity's value is copied from, in a definition block.
+```
+
+**Signature:**
+
+```rust
+pub struct CopyField
+```
+
+**Location:** `entity.rs:205`
+
+---
+
+### FUNCTION: `new`
+
+**Documentation:**
+
+```
+A copy of `from`'s `field`.
+```
+
+**Signature:**
+
+```rust
+pub fn new(from: HfRef, field: Field) -> Self
+```
+
+**Location:** `entity.rs:214`
+
+---
+
+### STRUCT: `SetField`
+
+**Documentation:**
+
+```
+A field a definition block sets.
+```
+
+**Signature:**
+
+```rust
+pub struct SetField
+```
+
+**Location:** `entity.rs:221`
+
+---
+
+### FUNCTION: `new`
+
+**Documentation:**
+
+```
+A set of `field` to `value`.
+```
+
+**Signature:**
+
+```rust
+pub fn new(field: Field, value: Value) -> Self
+```
+
+**Location:** `entity.rs:230`
+
+---
+
+### STRUCT: `MountDef`
+
+**Documentation:**
+
+```
+What an entity's mount carries, in a definition block.
+```
+
+**Signature:**
+
+```rust
+pub struct MountDef
+```
+
+**Location:** `entity.rs:237`
+
+---
+
+### FUNCTION: `new`
+
+**Documentation:**
+
+```
+A mount in `slot`.
+```
+
+**Signature:**
+
+```rust
+pub fn new(slot: u32) -> Self
+```
+
+**Location:** `entity.rs:248`
+
+---
+
+### FUNCTION: `entity`
+
+**Documentation:**
+
+```
+The entity defined by this mod that it carries.
+```
+
+**Signature:**
+
+```rust
+pub fn entity(mut self, entity: EntityDef) -> Self
+```
+
+**Location:** `entity.rs:257`
+
+---
+
+### FUNCTION: `resource`
+
+**Documentation:**
+
+```
+Any entity by its id.
+```
+
+**Signature:**
+
+```rust
+pub fn resource(mut self, resource: HfRef) -> Self
+```
+
+**Location:** `entity.rs:263`
+
+---
+
+### STRUCT: `EntityDef`
+
+**Documentation:**
+
+```
+A new entity as a definition block (`register_entity`).
+
+A copy of a vanilla entity under a name of its own, with the changes its
+data gets. The entity gets records of its own in every component the block
+changes, and the loader applies the changes whenever the game loads its
+entity data.
+```
+
+**Signature:**
+
+```rust
+pub struct EntityDef
+```
+
+**Location:** `entity.rs:301`
+
+---
+
+### FUNCTION: `new`
+
+**Documentation:**
+
+```
+A definition named `name` (unique: `"my_name/my_mod/entity"`).
+
+[`base`](Self::base) may be 0 when [`parts`](Self::parts) names every
+component.
+```
+
+**Signature:**
+
+```rust
+pub fn new(name: impl Into<String>) -> Self
+```
+
+**Location:** `entity.rs:325`
+
+---
+
+### FUNCTION: `base`
+
+**Documentation:**
+
+```
+The vanilla entity it copies.
+```
+
+**Signature:**
+
+```rust
+pub fn base(mut self, base: HfRef) -> Self
+```
+
+**Location:** `entity.rs:347`
+
+---
+
+### FUNCTION: `model_from`
+
+**Documentation:**
+
+```
+A vanilla entity whose model it takes.
+```
+
+**Signature:**
+
+```rust
+pub fn model_from(mut self, model_from: HfRef) -> Self
+```
+
+**Location:** `entity.rs:353`
+
+---
+
+### FUNCTION: `unit`
+
+**Documentation:**
+
+```
+A unit resource for its model (the mod's data provides it).
+```
+
+**Signature:**
+
+```rust
+pub fn unit(mut self, unit: impl Into<String>) -> Self
+```
+
+**Location:** `entity.rs:359`
+
+---
+
+### FUNCTION: `behaviour`
+
+**Documentation:**
+
+```
+A new behaviour it runs, added once however many entities name it.
+```
+
+**Signature:**
+
+```rust
+pub fn behaviour(mut self, behaviour: Behaviour) -> Self
+```
+
+**Location:** `entity.rs:365`
+
+---
+
+### FUNCTION: `behaviour_id`
+
+**Documentation:**
+
+```
+Or an existing behaviour (`HF_BEHAVIOUR_*`, `add_behaviour`'s).
+```
+
+**Signature:**
+
+```rust
+pub fn behaviour_id(mut self, behaviour_id: u32) -> Self
+```
+
+**Location:** `entity.rs:371`
+
+---
+
+### FUNCTION: `copy`
+
+**Documentation:**
+
+```
+A field it takes from another entity.
+```
+
+**Signature:**
+
+```rust
+pub fn copy(mut self, copy: CopyField) -> Self
+```
+
+**Location:** `entity.rs:377`
+
+---
+
+### FUNCTION: `copies`
+
+**Documentation:**
+
+```
+The fields it takes from other entities.
+```
+
+**Signature:**
+
+```rust
+pub fn copies<I>(mut self, copies: I) -> Self where I: IntoIterator<Item = CopyField>,
+```
+
+**Location:** `entity.rs:383`
+
+---
+
+### FUNCTION: `set`
+
+**Documentation:**
+
+```
+A field it sets.
+```
+
+**Signature:**
+
+```rust
+pub fn set(mut self, set: SetField) -> Self
+```
+
+**Location:** `entity.rs:392`
+
+---
+
+### FUNCTION: `sets`
+
+**Documentation:**
+
+```
+The fields it sets.
+```
+
+**Signature:**
+
+```rust
+pub fn sets<I>(mut self, sets: I) -> Self where I: IntoIterator<Item = SetField>,
+```
+
+**Location:** `entity.rs:398`
+
+---
+
+### FUNCTION: `add_tags`
+
+**Documentation:**
+
+```
+The tags it gets (`HF_TAG_*`).
+```
+
+**Signature:**
+
+```rust
+pub fn add_tags<I>(mut self, tags: I) -> Self where I: IntoIterator<Item = u64>,
+```
+
+**Location:** `entity.rs:407`
+
+---
+
+### FUNCTION: `remove_tags`
+
+**Documentation:**
+
+```
+The tags of its base it loses.
+```
+
+**Signature:**
+
+```rust
+pub fn remove_tags<I>(mut self, tags: I) -> Self where I: IntoIterator<Item = u64>,
+```
+
+**Location:** `entity.rs:416`
+
+---
+
+### FUNCTION: `mount`
+
+**Documentation:**
+
+```
+What its mount carries.
+```
+
+**Signature:**
+
+```rust
+pub fn mount(mut self, mount: MountDef) -> Self
+```
+
+**Location:** `entity.rs:425`
+
+---
+
+### FUNCTION: `own_all`
+
+**Documentation:**
+
+```
+Whether it gets records of its own in every component.
+```
+
+**Signature:**
+
+```rust
+pub fn own_all(mut self, own_all: bool) -> Self
+```
+
+**Location:** `entity.rs:431`
+
+---
+
+### FUNCTION: `title`
+
+**Documentation:**
+
+```
+Its text.
+```
+
+**Signature:**
+
+```rust
+pub fn title(mut self, title: impl Into<String>) -> Self
+```
+
+**Location:** `entity.rs:437`
+
+---
+
+### FUNCTION: `designation`
+
+**Documentation:**
+
+```
+Its designation.
+```
+
+**Signature:**
+
+```rust
+pub fn designation(mut self, designation: impl Into<String>) -> Self
+```
+
+**Location:** `entity.rs:443`
+
+---
+
+### FUNCTION: `description`
+
+**Documentation:**
+
+```
+Its description.
+```
+
+**Signature:**
+
+```rust
+pub fn description(mut self, description: impl Into<String>) -> Self
+```
+
+**Location:** `entity.rs:449`
+
+---
+
+### FUNCTION: `parts`
+
+**Documentation:**
+
+```
+Its components one by one, as `HfEntity::parts`.
+```
+
+**Signature:**
+
+```rust
+pub fn parts<I>(mut self, parts: I) -> Self where I: IntoIterator<Item = EntityPart>,
+```
+
+**Location:** `entity.rs:455`
+
+---
+
+### STRUCT: `EditDef`
+
+**Documentation:**
+
+```
+Changes to an existing entity as a definition block (`edit_entity`).
+
+A vanilla entity's record is changed only if no other entity shares it; an
+entity a mod added gets records of its own as with [`EntityDef`].
+```
+
+**Signature:**
+
+```rust
+pub struct EditDef
+```
+
+**Location:** `entity.rs:540`
+
+---
+
+### FUNCTION: `new`
+
+**Documentation:**
+
+```
+Changes to `entity`.
+```
+
+**Signature:**
+
+```rust
+pub fn new(entity: HfRef) -> Self
+```
+
+**Location:** `entity.rs:551`
+
+---
+
+### FUNCTION: `copy`
+
+**Documentation:**
+
+```
+A field it takes from another entity.
+```
+
+**Signature:**
+
+```rust
+pub fn copy(mut self, copy: CopyField) -> Self
+```
+
+**Location:** `entity.rs:563`
+
+---
+
+### FUNCTION: `copies`
+
+**Documentation:**
+
+```
+The fields it takes from other entities.
+```
+
+**Signature:**
+
+```rust
+pub fn copies<I>(mut self, copies: I) -> Self where I: IntoIterator<Item = CopyField>,
+```
+
+**Location:** `entity.rs:569`
+
+---
+
+### FUNCTION: `set`
+
+**Documentation:**
+
+```
+A field it sets.
+```
+
+**Signature:**
+
+```rust
+pub fn set(mut self, set: SetField) -> Self
+```
+
+**Location:** `entity.rs:578`
+
+---
+
+### FUNCTION: `sets`
+
+**Documentation:**
+
+```
+The fields it sets.
+```
+
+**Signature:**
+
+```rust
+pub fn sets<I>(mut self, sets: I) -> Self where I: IntoIterator<Item = SetField>,
+```
+
+**Location:** `entity.rs:584`
+
+---
+
+### FUNCTION: `add_tags`
+
+**Documentation:**
+
+```
+The tags it gets (`HF_TAG_*`).
+```
+
+**Signature:**
+
+```rust
+pub fn add_tags<I>(mut self, tags: I) -> Self where I: IntoIterator<Item = u64>,
+```
+
+**Location:** `entity.rs:593`
+
+---
+
+### FUNCTION: `remove_tags`
+
+**Documentation:**
+
+```
+The tags of its base it loses.
+```
+
+**Signature:**
+
+```rust
+pub fn remove_tags<I>(mut self, tags: I) -> Self where I: IntoIterator<Item = u64>,
+```
+
+**Location:** `entity.rs:602`
+
+---
+
+### FUNCTION: `mount`
+
+**Documentation:**
+
+```
+What its mount carries.
+```
+
+**Signature:**
+
+```rust
+pub fn mount(mut self, mount: MountDef) -> Self
+```
+
+**Location:** `entity.rs:611`
+
+---
+
+### STRUCT: `Enemy`
+
+**Documentation:**
+
+```
+A new enemy in the spawn director's rosters (`add_enemy`).
+
+The director spawns by group: a squad asks for some of a group's enemies,
+and the group's rows share the draw by their weights.
+```
+
+**Signature:**
+
+```rust
+pub struct Enemy
+```
+
+**Location:** `entity.rs:746`
+
+---
+
+### FUNCTION: `new`
+
+**Documentation:**
+
+```
+A new enemy named `name` that spawns `unit`.
+```
+
+**Signature:**
+
+```rust
+pub fn new(name: impl Into<String>, unit: u64) -> Self
+```
+
+**Location:** `entity.rs:768`
+
+---
+
+### FUNCTION: `factions`
+
+**Documentation:**
+
+```
+`HF_ENEMY_TERMINIDS | ...`: the rosters it joins.
+```
+
+**Signature:**
+
+```rust
+pub fn factions(mut self, factions: u32) -> Self
+```
+
+**Location:** `entity.rs:791`
+
+---
+
+### FUNCTION: `like`
+
+**Documentation:**
+
+```
+A vanilla enemy whose roster rows are copied for `unit`.
+```
+
+**Signature:**
+
+```rust
+pub fn like(mut self, like: u64) -> Self
+```
+
+**Location:** `entity.rs:797`
+
+---
+
+### FUNCTION: `weight`
+
+**Documentation:**
+
+```
+A multiplier on the spawn weights (0 means 1).
+```
+
+**Signature:**
+
+```rust
+pub fn weight(mut self, weight: f32) -> Self
+```
+
+**Location:** `entity.rs:803`
+
+---
+
+### FUNCTION: `levels`
+
+**Documentation:**
+
+```
+The difficulty levels it spawns at, 1 to 10 (0: no bound).
+```
+
+**Signature:**
+
+```rust
+pub fn levels(mut self, lowest: u32, highest: u32) -> Self
+```
+
+**Location:** `entity.rs:809`
+
+---
+
+### FUNCTION: `group`
+
+**Documentation:**
+
+```
+Its spawn group's name.
+```
+
+**Signature:**
+
+```rust
+pub fn group(mut self, group: impl Into<String>) -> Self
+```
+
+**Location:** `entity.rs:816`
+
+---
+
+### FUNCTION: `weights`
+
+**Documentation:**
+
+```
+Its share of the group's draw at difficulty 1 to 10.
+```
+
+**Signature:**
+
+```rust
+pub fn weights(mut self, weights: [f32
+```
+
+**Location:** `entity.rs:822`
+
+---
+
+### FUNCTION: `cost`
+
+**Documentation:**
+
+```
+What one costs a squad's budget.
+```
+
+**Signature:**
+
+```rust
+pub fn cost(mut self, cost: f32) -> Self
+```
+
+**Location:** `entity.rs:828`
+
+---
+
+### FUNCTION: `budget`
+
+**Documentation:**
+
+```
+Its weight in the count of enemies alive (0 means 1).
+```
+
+**Signature:**
+
+```rust
+pub fn budget(mut self, budget: f32) -> Self
+```
+
+**Location:** `entity.rs:834`
+
+---
+
+### FUNCTION: `alive_cap`
+
+**Documentation:**
+
+```
+At most this many alive at once; 0 means no cap.
+```
+
+**Signature:**
+
+```rust
+pub fn alive_cap(mut self, alive_cap: u32) -> Self
+```
+
+**Location:** `entity.rs:840`
+
+---
+
+### FUNCTION: `size_class`
+
+**Documentation:**
+
+```
+0 small, 1 medium, 2 heavy, 3 the largest.
+```
+
+**Signature:**
+
+```rust
+pub fn size_class(mut self, size_class: u32) -> Self
+```
+
+**Location:** `entity.rs:846`
+
+---
+
+### FUNCTION: `flags`
+
+**Documentation:**
+
+```
+`HF_ENEMY_ALWAYS_LOADED`.
+```
+
+**Signature:**
+
+```rust
+pub fn flags(mut self, flags: u32) -> Self
+```
+
+**Location:** `entity.rs:852`
+
+---
+
+### FUNCTION: `with_tags`
+
+**Documentation:**
+
+```
+Director tags it spawns only while one of them is on.
+```
+
+**Signature:**
+
+```rust
+pub fn with_tags<I, S>(mut self, tags: I) -> Self where I: IntoIterator<Item = S>, S: Into<String>,
+```
+
+**Location:** `entity.rs:858`
+
+---
+
+### FUNCTION: `without_tags`
+
+**Documentation:**
+
+```
+Director tags it never spawns while one of them is on.
+```
+
+**Signature:**
+
+```rust
+pub fn without_tags<I, S>(mut self, tags: I) -> Self where I: IntoIterator<Item = S>, S: Into<String>,
+```
+
+**Location:** `entity.rs:868`
+
+---
+
+### FUNCTION: `packages`
+
+**Documentation:**
+
+```
+Packages its entity needs, loaded and held for the session.
+```
+
+**Signature:**
+
+```rust
+pub fn packages(mut self, packages: [u64
+```
+
+**Location:** `entity.rs:878`
+
+---
+
+### STRUCT: `EnemySwap`
+
+**Documentation:**
+
+```
+A replacement rule (`add_enemy_swap`).
+
+While it is on, the director spawns `replacement` where it would spawn
+`unit`. Of the rules that match a spawn, the one of highest priority wins.
+```
+
+**Signature:**
+
+```rust
+pub struct EnemySwap
+```
+
+**Location:** `entity.rs:938`
+
+---
+
+### FUNCTION: `new`
+
+**Documentation:**
+
+```
+A rule replacing `unit` with `replacement`, named `name`.
+```
+
+**Signature:**
+
+```rust
+pub fn new(name: impl Into<String>, unit: u64, replacement: u64) -> Self
+```
+
+**Location:** `entity.rs:953`
+
+---
+
+### FUNCTION: `factions`
+
+**Documentation:**
+
+```
+The rosters it applies in (`HF_ENEMY_*`; 0: any).
+```
+
+**Signature:**
+
+```rust
+pub fn factions(mut self, factions: u32) -> Self
+```
+
+**Location:** `entity.rs:969`
+
+---
+
+### FUNCTION: `tag`
+
+**Documentation:**
+
+```
+The director tag that turns it on.
+```
+
+**Signature:**
+
+```rust
+pub fn tag(mut self, tag: impl Into<String>) -> Self
+```
+
+**Location:** `entity.rs:975`
+
+---
+
+### FUNCTION: `levels`
+
+**Documentation:**
+
+```
+The difficulty levels it applies at (0: 1 and 100).
+```
+
+**Signature:**
+
+```rust
+pub fn levels(mut self, lowest: u32, highest: u32) -> Self
+```
+
+**Location:** `entity.rs:981`
+
+---
+
+### FUNCTION: `priority`
+
+**Documentation:**
+
+```
+Its priority; the game's rules use 0 to 9.
+```
+
+**Signature:**
+
+```rust
+pub fn priority(mut self, priority: u32) -> Self
+```
+
+**Location:** `entity.rs:988`
+
+---
+
+### FUNCTION: `budget`
+
+**Documentation:**
+
+```
+The enemy budget's weight of the replacement (0: the replaced enemy's).
+```
+
+**Signature:**
+
+```rust
+pub fn budget(mut self, budget: f32) -> Self
+```
+
+**Location:** `entity.rs:994`
+
+---
+
+### FUNCTION: `cost`
+
+**Documentation:**
+
+```
+A multiplier on the replaced enemy's cost (0 means 1).
+```
+
+**Signature:**
+
+```rust
+pub fn cost(mut self, cost: f32) -> Self
+```
+
+**Location:** `entity.rs:1000`
+
+---
+
+### STRUCT: `SquadMember`
+
+**Documentation:**
+
+```
+A group of a squad's members.
+```
+
+**Signature:**
+
+```rust
+pub struct SquadMember
+```
+
+**Location:** `entity.rs:1044`
+
+---
+
+### FUNCTION: `new`
+
+**Documentation:**
+
+```
+`count` enemies of `group`.
+```
+
+**Signature:**
+
+```rust
+pub fn new(group: impl Into<String>, count: u32) -> Self
+```
+
+**Location:** `entity.rs:1053`
+
+---
+
+### STRUCT: `EnemySquad`
+
+**Documentation:**
+
+```
+A new squad (`add_enemy_squad`): a mix of spawn groups the director may
+send.
+```
+
+**Signature:**
+
+```rust
+pub struct EnemySquad
+```
+
+**Location:** `entity.rs:1064`
+
+---
+
+### FUNCTION: `new`
+
+**Documentation:**
+
+```
+A squad of `kind` (`HF_SQUAD_*`), named `name`.
+```
+
+**Signature:**
+
+```rust
+pub fn new(name: impl Into<String>, kind: u32) -> Self
+```
+
+**Location:** `entity.rs:1080`
+
+---
+
+### FUNCTION: `factions`
+
+**Documentation:**
+
+```
+The rosters it joins; each must have every group.
+```
+
+**Signature:**
+
+```rust
+pub fn factions(mut self, factions: u32) -> Self
+```
+
+**Location:** `entity.rs:1097`
+
+---
+
+### FUNCTION: `levels`
+
+**Documentation:**
+
+```
+The difficulty levels it is sent at, 1 to 10 (0: no bound).
+```
+
+**Signature:**
+
+```rust
+pub fn levels(mut self, lowest: u32, highest: u32) -> Self
+```
+
+**Location:** `entity.rs:1103`
+
+---
+
+### FUNCTION: `players`
+
+**Documentation:**
+
+```
+The player counts it is sent at, 1 to 4 (0: no bound).
+```
+
+**Signature:**
+
+```rust
+pub fn players(mut self, lowest: u32, highest: u32) -> Self
+```
+
+**Location:** `entity.rs:1110`
+
+---
+
+### FUNCTION: `weight`
+
+**Documentation:**
+
+```
+Its share of the draw among the squads of its kind.
+```
+
+**Signature:**
+
+```rust
+pub fn weight(mut self, weight: f32) -> Self
+```
+
+**Location:** `entity.rs:1117`
+
+---
+
+### FUNCTION: `cost`
+
+**Documentation:**
+
+```
+A multiplier on its members' cost (0 means 1).
+```
+
+**Signature:**
+
+```rust
+pub fn cost(mut self, cost: f32) -> Self
+```
+
+**Location:** `entity.rs:1123`
+
+---
+
+### FUNCTION: `members`
+
+**Documentation:**
+
+```
+Its members: up to 8 groups, 32 enemies in all.
+```
+
+**Signature:**
+
+```rust
+pub fn members<I>(mut self, members: I) -> Self where I: IntoIterator<Item = SquadMember>,
+```
+
+**Location:** `entity.rs:1129`
+
+---
+
+### FUNCTION: `with_tags`
+
+**Documentation:**
+
+```
+Director tags it is sent only while one of them is on.
+```
+
+**Signature:**
+
+```rust
+pub fn with_tags<I, S>(mut self, tags: I) -> Self where I: IntoIterator<Item = S>, S: Into<String>,
+```
+
+**Location:** `entity.rs:1138`
+
+---
+
 ### FUNCTION: `register_entity`
 
 **Documentation:**
@@ -1267,10 +3103,10 @@ entity, or 0 on failure.
 **Signature:**
 
 ```rust
-pub fn register_entity(&self, entity: &HfEntityDef) -> HfRef
+pub fn register_entity(&self, entity: &EntityDef) -> HfRef
 ```
 
-**Location:** `entity.rs:18`
+**Location:** `entity.rs:1216`
 
 ---
 
@@ -1289,10 +3125,10 @@ added, `false` when refused.
 **Signature:**
 
 ```rust
-pub fn add_enemy(&self, enemy: &HfEnemy) -> bool
+pub fn add_enemy(&self, enemy: &Enemy) -> bool
 ```
 
-**Location:** `entity.rs:35`
+**Location:** `entity.rs:1236`
 
 ---
 
@@ -1310,10 +3146,10 @@ Returns `true` when added, `false` when refused.
 **Signature:**
 
 ```rust
-pub fn add_enemy_swap(&self, swap: &HfEnemySwap) -> bool
+pub fn add_enemy_swap(&self, swap: &EnemySwap) -> bool
 ```
 
-**Location:** `entity.rs:51`
+**Location:** `entity.rs:1255`
 
 ---
 
@@ -1331,10 +3167,10 @@ Its rows are made with the enemies'. Returns `true` when added,
 **Signature:**
 
 ```rust
-pub fn add_enemy_squad(&self, squad: &HfEnemySquad) -> bool
+pub fn add_enemy_squad(&self, squad: &EnemySquad) -> bool
 ```
 
-**Location:** `entity.rs:67`
+**Location:** `entity.rs:1274`
 
 ---
 
@@ -1351,10 +3187,10 @@ Returns `true` when queued, `false` when refused.
 **Signature:**
 
 ```rust
-pub fn copy_field(&self, entity: HfRef, from: HfRef, field: &HfField) -> bool
+pub fn copy_field(&self, entity: HfRef, from: HfRef, field: &Field) -> bool
 ```
 
-**Location:** `entity.rs:82`
+**Location:** `entity.rs:1292`
 
 ---
 
@@ -1371,10 +3207,10 @@ Returns `true` when queued, `false` when refused.
 **Signature:**
 
 ```rust
-pub fn set_field(&self, entity: HfRef, field: &HfField, value: &HfValue) -> bool
+pub fn set_field(&self, entity: HfRef, field: &Field, value: Value) -> bool
 ```
 
-**Location:** `entity.rs:97`
+**Location:** `entity.rs:1310`
 
 ---
 
@@ -1394,7 +3230,7 @@ Returns `true` when queued, `false` when refused.
 pub fn set_tag(&self, entity: HfRef, tag: u64, present: bool) -> bool
 ```
 
-**Location:** `entity.rs:112`
+**Location:** `entity.rs:1329`
 
 ---
 
@@ -1414,7 +3250,7 @@ Returns `true` when queued, `false` when refused.
 pub fn mount(&self, entity: HfRef, slot: u32, carried: HfRef) -> bool
 ```
 
-**Location:** `entity.rs:127`
+**Location:** `entity.rs:1344`
 
 ---
 
@@ -1434,10 +3270,10 @@ pointer is the caller's responsibility.
 **Signature:**
 
 ```rust
-pub fn record( &self, entity: HfRef, component: &str, layout: u32, size: u32, ) -> Option<*mut c_void>
+pub fn record( &self, entity: HfRef, component: &str, layout: u32, size: u32, ) -> Option<*mut std::ffi::c_void>
 ```
 
-**Location:** `entity.rs:145`
+**Location:** `entity.rs:1362`
 
 ---
 
@@ -1454,10 +3290,10 @@ Returns `true` when queued, `false` when refused.
 **Signature:**
 
 ```rust
-pub fn edit_entity(&self, edit: &HfEditDef) -> bool
+pub fn edit_entity(&self, edit: &EditDef) -> bool
 ```
 
-**Location:** `entity.rs:167`
+**Location:** `entity.rs:1384`
 
 ---
 
@@ -1476,10 +3312,10 @@ Changes a field in the running game, kept for the rest of the session.
 **Signature:**
 
 ```rust
-pub fn set_live( &self, target: HfRef, field: &HfField, value: Option<&HfValue>, flags: u32, ) -> u32
+pub fn set_live(&self, target: HfRef, field: &Field, value: Option<Value>, flags: u32) -> u32
 ```
 
-**Location:** `entity.rs:184`
+**Location:** `entity.rs:1404`
 
 ---
 
@@ -1497,10 +3333,10 @@ Returns the value now and its base, or `None` when it cannot be read.
 **Signature:**
 
 ```rust
-pub fn get_live(&self, target: HfRef, field: &HfField) -> Option<HfLiveValue>
+pub fn get_live(&self, target: HfRef, field: &Field) -> Option<LiveValue>
 ```
 
-**Location:** `entity.rs:208`
+**Location:** `entity.rs:1427`
 
 ---
 
@@ -2302,7 +4138,13 @@ pub fn on_bughole<F>(&self, priority: i32, callback: F) -> bool where F: FnMut(&
 
 ### FUNCTION: `log`
 
-**Documentation:** *No documentation comments found.*
+**Documentation:**
+
+```
+Writes `msg` to the mod's own log in the session folder.
+
+A `%` in the message is logged as text, not read as a format directive.
+```
 
 **Signature:**
 
@@ -2310,13 +4152,19 @@ pub fn on_bughole<F>(&self, priority: i32, callback: F) -> bool where F: FnMut(&
 pub fn log(&self, msg: &str)
 ```
 
-**Location:** `log.rs:11`
+**Location:** `log.rs:13`
 
 ---
 
 ### FUNCTION: `log_fmt`
 
-**Documentation:** *No documentation comments found.*
+**Documentation:**
+
+```
+Writes an already-formatted `msg` to the mod's log.
+
+This is [`log`](Self::log); the name marks a message built with `format!`.
+```
 
 **Signature:**
 
@@ -2324,13 +4172,17 @@ pub fn log(&self, msg: &str)
 pub fn log_fmt(&self, msg: &str)
 ```
 
-**Location:** `log.rs:15`
+**Location:** `log.rs:20`
 
 ---
 
 ### FUNCTION: `get_build`
 
-**Documentation:** *No documentation comments found.*
+**Documentation:**
+
+```
+The supported game build (`"25480438"`), or `""` when unknown.
+```
 
 **Signature:**
 
@@ -2356,7 +4208,7 @@ The mod's own id (UTF-8), or `""` when it is not known.
 pub fn mod_id(&self) -> String
 ```
 
-**Location:** `log.rs:60`
+**Location:** `log.rs:57`
 
 ---
 
@@ -2374,7 +4226,7 @@ The mod's own folder (UTF-8), or `""` when it is not known.
 pub fn mod_folder(&self) -> String
 ```
 
-**Location:** `log.rs:69`
+**Location:** `log.rs:66`
 
 ---
 
@@ -2393,7 +4245,7 @@ returned 0 was refused.
 pub fn last_log(&self) -> String
 ```
 
-**Location:** `log.rs:79`
+**Location:** `log.rs:76`
 
 ---
 
@@ -2412,7 +4264,7 @@ The session's logs folder (UTF-8: `modloader.log` and every
 pub fn logs_folder(&self) -> String
 ```
 
-**Location:** `log.rs:93`
+**Location:** `log.rs:90`
 
 ---
 
@@ -2432,7 +4284,7 @@ A loaded module's base address, or 0 when it is not loaded.
 pub fn module_base(&self, module: &str) -> usize
 ```
 
-**Location:** `mem.rs:8`
+**Location:** `mem.rs:10`
 
 ---
 
@@ -2450,7 +4302,7 @@ A loaded module's base address and image size, or `None`.
 pub fn module_base_with_size(&self, module: &str) -> Option<(usize, usize)>
 ```
 
-**Location:** `mem.rs:14`
+**Location:** `mem.rs:16`
 
 ---
 
@@ -2470,7 +4322,7 @@ Returns `true` on success.
 pub fn read(&self, address: usize, buffer: &mut [u8]) -> bool
 ```
 
-**Location:** `mem.rs:27`
+**Location:** `mem.rs:29`
 
 ---
 
@@ -2490,7 +4342,7 @@ You need to know where are you writing and what you're doing
 pub unsafe fn write(&self, address: usize, data: &[u8]) -> bool
 ```
 
-**Location:** `mem.rs:39`
+**Location:** `mem.rs:41`
 
 ---
 
@@ -2510,13 +4362,17 @@ You need to know where are you writing and what you're doing
 pub unsafe fn write_u32_if(&self, address: usize, expect: u32, value: u32) -> bool
 ```
 
-**Location:** `mem.rs:52`
+**Location:** `mem.rs:53`
 
 ---
 
 ### FUNCTION: `read_u32`
 
-**Documentation:** *No documentation comments found.*
+**Documentation:**
+
+```
+Reads a u32 value from memory address.
+```
 
 **Signature:**
 
@@ -2524,7 +4380,7 @@ pub unsafe fn write_u32_if(&self, address: usize, expect: u32, value: u32) -> bo
 pub fn read_u32(&self, addr: usize) -> Option<u32>
 ```
 
-**Location:** `mem.rs:60`
+**Location:** `mem.rs:62`
 
 ---
 
@@ -2542,7 +4398,7 @@ Reads a u64 value from memory address.
 pub fn read_u64(&self, addr: usize) -> Option<u64>
 ```
 
-**Location:** `mem.rs:69`
+**Location:** `mem.rs:71`
 
 ---
 
@@ -2564,7 +4420,7 @@ check a function before hooking it.
 pub fn find_pattern(&self, module: &str, pattern: &str) -> usize
 ```
 
-**Location:** `mem.rs:82`
+**Location:** `mem.rs:84`
 
 ---
 
@@ -2586,7 +4442,7 @@ does not fail it, where `find_pattern` and `read` would see the jump.
 pub fn code_matches(&self, address: usize, pattern: &str) -> bool
 ```
 
-**Location:** `mem.rs:101`
+**Location:** `mem.rs:103`
 
 ---
 
@@ -2607,7 +4463,7 @@ Returns `true` on success.
 pub fn read_code(&self, address: usize, buffer: &mut [u8]) -> bool
 ```
 
-**Location:** `mem.rs:120`
+**Location:** `mem.rs:122`
 
 ---
 
@@ -2635,7 +4491,11 @@ pub fn __register_entry(entry: HfEntryFn)
 
 ### STRUCT: `HfModPtr`
 
-**Documentation:** *No documentation comments found.*
+**Documentation:**
+
+```
+The opaque `HfMod*` the C API expects on every call.
+```
 
 **Signature:**
 
@@ -2643,7 +4503,7 @@ pub fn __register_entry(entry: HfEntryFn)
 pub struct HfModPtr(*mut HfMod)
 ```
 
-**Location:** `mod.rs:68`
+**Location:** `mod.rs:69`
 
 ---
 
@@ -2662,7 +4522,7 @@ That pointer probably should exist
 pub unsafe fn new(ptr: *mut HfMod) -> HfModPtr
 ```
 
-**Location:** `mod.rs:77`
+**Location:** `mod.rs:78`
 
 ---
 
@@ -2676,13 +4536,17 @@ pub unsafe fn new(ptr: *mut HfMod) -> HfModPtr
 pub fn ptr(&self) -> *const HfMod
 ```
 
-**Location:** `mod.rs:81`
+**Location:** `mod.rs:82`
 
 ---
 
 ### STRUCT: `HfApiPtr`
 
-**Documentation:** *No documentation comments found.*
+**Documentation:**
+
+```
+The loader's `HfApi` function table.
+```
 
 **Signature:**
 
@@ -2690,7 +4554,7 @@ pub fn ptr(&self) -> *const HfMod
 pub struct HfApiPtr(*const HfApi)
 ```
 
-**Location:** `mod.rs:87`
+**Location:** `mod.rs:89`
 
 ---
 
@@ -2709,7 +4573,7 @@ That pointer also, preferrably, should exist
 pub unsafe fn new(ptr: *const HfApi) -> HfApiPtr
 ```
 
-**Location:** `mod.rs:96`
+**Location:** `mod.rs:98`
 
 ---
 
@@ -2723,13 +4587,18 @@ pub unsafe fn new(ptr: *const HfApi) -> HfApiPtr
 pub fn ptr(&self) -> *const HfApi
 ```
 
-**Location:** `mod.rs:100`
+**Location:** `mod.rs:102`
 
 ---
 
 ### STRUCT: `HellForgeApi`
 
-**Documentation:** *No documentation comments found.*
+**Documentation:**
+
+```
+The installed HellForge API: the SDK version, the loader's table, and the
+mod handle every call needs.
+```
 
 **Signature:**
 
@@ -2737,7 +4606,7 @@ pub fn ptr(&self) -> *const HfApi
 pub struct HellForgeApi
 ```
 
-**Location:** `mod.rs:106`
+**Location:** `mod.rs:110`
 
 ---
 
@@ -2755,7 +4624,7 @@ The SDK version the loader was built against.
 pub fn version(&self) -> u32
 ```
 
-**Location:** `mod.rs:127`
+**Location:** `mod.rs:131`
 
 ---
 
@@ -2773,11 +4642,84 @@ The loader's `sizeof(HfApi)`, which grows as functions are added.
 pub fn api_size(&self) -> u32
 ```
 
-**Location:** `mod.rs:132`
+**Location:** `mod.rs:136`
 
 ---
 
 ## File: `hf_api/multiplayer.rs`
+
+### STRUCT: `SyncState`
+
+**Documentation:**
+
+```
+The current mod-sync offer (`sync_state`).
+```
+
+**Signature:**
+
+```rust
+pub struct SyncState
+```
+
+**Location:** `multiplayer.rs:16`
+
+---
+
+### STRUCT: `SyncMod`
+
+**Documentation:**
+
+```
+One mod of an offer (`sync_mod`): what happens to it.
+```
+
+**Signature:**
+
+```rust
+pub struct SyncMod
+```
+
+**Location:** `multiplayer.rs:52`
+
+---
+
+### STRUCT: `BrowseState`
+
+**Documentation:**
+
+```
+The lobby browser's state (`browse_state`).
+```
+
+**Signature:**
+
+```rust
+pub struct BrowseState
+```
+
+**Location:** `multiplayer.rs:88`
+
+---
+
+### STRUCT: `BrowseLobby`
+
+**Documentation:**
+
+```
+One lobby of the browser's list (`browse_lobby`): what joining it would
+take.
+```
+
+**Signature:**
+
+```rust
+pub struct BrowseLobby
+```
+
+**Location:** `multiplayer.rs:122`
+
+---
 
 ### FUNCTION: `sync_state`
 
@@ -2792,10 +4734,10 @@ Returns `None` when there is no offer (solo, or no backend connected).
 **Signature:**
 
 ```rust
-pub fn sync_state(&self) -> Option<HfSyncState>
+pub fn sync_state(&self) -> Option<SyncState>
 ```
 
-**Location:** `multiplayer.rs:15`
+**Location:** `multiplayer.rs:178`
 
 ---
 
@@ -2812,10 +4754,10 @@ Returns `None` past the last mod.
 **Signature:**
 
 ```rust
-pub fn sync_mod(&self, index: u32) -> Option<HfSyncMod>
+pub fn sync_mod(&self, index: u32) -> Option<SyncMod>
 ```
 
-**Location:** `multiplayer.rs:30`
+**Location:** `multiplayer.rs:193`
 
 ---
 
@@ -2838,7 +4780,7 @@ Returns `true` when the answer was sent.
 pub fn sync_answer(&self, version: u32, answer: u32, mod_id: Option<&str>) -> bool
 ```
 
-**Location:** `multiplayer.rs:48`
+**Location:** `multiplayer.rs:212`
 
 ---
 
@@ -2856,10 +4798,10 @@ no backend connected the state is still filled (`HF_BROWSE_NONE`).
 **Signature:**
 
 ```rust
-pub fn browse_state(&self) -> Option<HfBrowseState>
+pub fn browse_state(&self) -> Option<BrowseState>
 ```
 
-**Location:** `multiplayer.rs:75`
+**Location:** `multiplayer.rs:239`
 
 ---
 
@@ -2876,10 +4818,10 @@ Returns `None` past the last lobby.
 **Signature:**
 
 ```rust
-pub fn browse_lobby(&self, index: u32) -> Option<HfBrowseLobby>
+pub fn browse_lobby(&self, index: u32) -> Option<BrowseLobby>
 ```
 
-**Location:** `multiplayer.rs:91`
+**Location:** `multiplayer.rs:255`
 
 ---
 
@@ -2901,11 +4843,32 @@ Returns `true` when the ask was sent.
 pub fn browse_ask(&self, ask: u32, lobby_id: Option<&str>) -> bool
 ```
 
-**Location:** `multiplayer.rs:108`
+**Location:** `multiplayer.rs:273`
 
 ---
 
 ## File: `hf_api/network.rs`
+
+### STRUCT: `FieldType`
+
+**Documentation:**
+
+```
+A network field type (`network_field_type`).
+
+`kind` 1 is an integer of `bits` bits starting at `min` (range
+`min .. min + 2^bits - 1`).
+```
+
+**Signature:**
+
+```rust
+pub struct FieldType
+```
+
+**Location:** `network.rs:13`
+
+---
 
 ### FUNCTION: `network_field_type`
 
@@ -2920,10 +4883,10 @@ Returns `None` when the field is unknown or the loader is too old.
 **Signature:**
 
 ```rust
-pub fn network_field_type(&self, name: &str) -> Option<HfFieldType>
+pub fn network_field_type(&self, name: &str) -> Option<FieldType>
 ```
 
-**Location:** `network.rs:12`
+**Location:** `network.rs:44`
 
 ---
 
@@ -2941,10 +4904,10 @@ it was left alone or the field is unknown.
 **Signature:**
 
 ```rust
-pub fn set_network_field_bits(&self, name: &str, expect: HfFieldType, bits: i32) -> bool
+pub fn set_network_field_bits(&self, name: &str, expect: FieldType, bits: i32) -> bool
 ```
 
-**Location:** `network.rs:26`
+**Location:** `network.rs:58`
 
 ---
 
@@ -2965,7 +4928,7 @@ Whether this machine simulates `entity`.
 pub fn is_authority(&self, entity: u32) -> Option<bool>
 ```
 
-**Location:** `network.rs:41`
+**Location:** `network.rs:73`
 
 ---
 
@@ -2985,11 +4948,322 @@ Returns `None` when the id names no entity, or the loader is too old.
 pub fn entity_of_network(&self, network: u32) -> Option<u32>
 ```
 
-**Location:** `network.rs:58`
+**Location:** `network.rs:90`
 
 ---
 
 ## File: `hf_api/session.rs`
+
+### STRUCT: `Passives`
+
+**Documentation:**
+
+```
+The local player's armor passives (`get_passives`).
+```
+
+**Signature:**
+
+```rust
+pub struct Passives
+```
+
+**Location:** `session.rs:15`
+
+---
+
+### STRUCT: `Session`
+
+**Documentation:**
+
+```
+The session as co-op sees it (`session`).
+```
+
+**Signature:**
+
+```rust
+pub struct Session
+```
+
+**Location:** `session.rs:54`
+
+---
+
+### STRUCT: `ModInfo`
+
+**Documentation:**
+
+```
+A mod of the session (`mods`).
+```
+
+**Signature:**
+
+```rust
+pub struct ModInfo
+```
+
+**Location:** `session.rs:75`
+
+---
+
+### STRUCT: `Notice`
+
+**Documentation:**
+
+```
+HellForge's latest message for the player (`notice`).
+```
+
+**Signature:**
+
+```rust
+pub struct Notice
+```
+
+**Location:** `session.rs:102`
+
+---
+
+### STRUCT: `Region`
+
+**Documentation:**
+
+```
+Where each region of the map generator's block lies, and the elements it
+holds.
+```
+
+**Signature:**
+
+```rust
+pub struct Region
+```
+
+**Location:** `session.rs:127`
+
+---
+
+### STRUCT: `GenerationCapacity`
+
+**Documentation:**
+
+```
+Room in the map generator's arrays (`generation_capacity`).
+
+A field left 0 keeps HellForge's size. [`block_bytes`](Self::block_bytes),
+[`moved`](Self::moved) and [`regions`](Self::regions) are filled in by the
+call.
+```
+
+**Signature:**
+
+```rust
+pub struct GenerationCapacity
+```
+
+**Location:** `session.rs:140`
+
+---
+
+### FUNCTION: `new`
+
+**Documentation:**
+
+```
+Capacities that keep HellForge's sizes.
+```
+
+**Signature:**
+
+```rust
+pub fn new() -> Self
+```
+
+**Location:** `session.rs:171`
+
+---
+
+### FUNCTION: `locations`
+
+**Documentation:**
+
+```
+Everything placed on the map.
+```
+
+**Signature:**
+
+```rust
+pub fn locations(mut self, count: u32) -> Self
+```
+
+**Location:** `session.rs:190`
+
+---
+
+### FUNCTION: `minimap_proxies`
+
+**Documentation:**
+
+```
+The minimap's shapes.
+```
+
+**Signature:**
+
+```rust
+pub fn minimap_proxies(mut self, count: u32) -> Self
+```
+
+**Location:** `session.rs:196`
+
+---
+
+### FUNCTION: `mission_stamps`
+
+**Documentation:**
+
+```
+The objectives' candidate stamps.
+```
+
+**Signature:**
+
+```rust
+pub fn mission_stamps(mut self, count: u32) -> Self
+```
+
+**Location:** `session.rs:202`
+
+---
+
+### FUNCTION: `places`
+
+**Documentation:**
+
+```
+Objective and extraction placement attempts.
+```
+
+**Signature:**
+
+```rust
+pub fn places(mut self, count: u32) -> Self
+```
+
+**Location:** `session.rs:208`
+
+---
+
+### FUNCTION: `place_set`
+
+**Documentation:**
+
+```
+The placement attempts' set.
+```
+
+**Signature:**
+
+```rust
+pub fn place_set(mut self, count: u32) -> Self
+```
+
+**Location:** `session.rs:214`
+
+---
+
+### FUNCTION: `important_locations`
+
+**Documentation:**
+
+```
+Important locations.
+```
+
+**Signature:**
+
+```rust
+pub fn important_locations(mut self, count: u32) -> Self
+```
+
+**Location:** `session.rs:220`
+
+---
+
+### FUNCTION: `linked_locations`
+
+**Documentation:**
+
+```
+Linked locations.
+```
+
+**Signature:**
+
+```rust
+pub fn linked_locations(mut self, count: u32) -> Self
+```
+
+**Location:** `session.rs:226`
+
+---
+
+### FUNCTION: `route_nodes`
+
+**Documentation:**
+
+```
+Route nodes.
+```
+
+**Signature:**
+
+```rust
+pub fn route_nodes(mut self, count: u32) -> Self
+```
+
+**Location:** `session.rs:232`
+
+---
+
+### FUNCTION: `route_edges`
+
+**Documentation:**
+
+```
+Route edges.
+```
+
+**Signature:**
+
+```rust
+pub fn route_edges(mut self, count: u32) -> Self
+```
+
+**Location:** `session.rs:238`
+
+---
+
+### FUNCTION: `route_points`
+
+**Documentation:**
+
+```
+Road points along the route edges.
+```
+
+**Signature:**
+
+```rust
+pub fn route_points(mut self, count: u32) -> Self
+```
+
+**Location:** `session.rs:244`
+
+---
 
 ### FUNCTION: `set_passives`
 
@@ -3008,7 +5282,7 @@ id the game has no passive for.
 pub fn set_passives(&self, armor: u32, second: u32) -> bool
 ```
 
-**Location:** `session.rs:14`
+**Location:** `session.rs:307`
 
 ---
 
@@ -3025,10 +5299,10 @@ Returns `None` when the record is not readable.
 **Signature:**
 
 ```rust
-pub fn get_passives(&self) -> Option<HfPassives>
+pub fn get_passives(&self) -> Option<Passives>
 ```
 
-**Location:** `session.rs:29`
+**Location:** `session.rs:322`
 
 ---
 
@@ -3050,7 +5324,7 @@ or failed.
 pub fn load_package(&self, package: u64) -> u32
 ```
 
-**Location:** `session.rs:45`
+**Location:** `session.rs:339`
 
 ---
 
@@ -3067,10 +5341,10 @@ Returns `None` only when the loader does not expose `session`.
 **Signature:**
 
 ```rust
-pub fn session(&self) -> Option<HfSession>
+pub fn session(&self) -> Option<Session>
 ```
 
-**Location:** `session.rs:60`
+**Location:** `session.rs:354`
 
 ---
 
@@ -3088,7 +5362,7 @@ The game's state now (`HF_STATE_*`), or `HF_STATE_NONE`.
 pub fn game_state(&self) -> u32
 ```
 
-**Location:** `session.rs:73`
+**Location:** `session.rs:367`
 
 ---
 
@@ -3105,10 +5379,10 @@ Returns `None` past the last mod, or when the loader is too old.
 **Signature:**
 
 ```rust
-pub fn mods(&self, index: u32) -> Option<HfModInfo>
+pub fn mods(&self, index: u32) -> Option<ModInfo>
 ```
 
-**Location:** `session.rs:88`
+**Location:** `session.rs:382`
 
 ---
 
@@ -3126,10 +5400,10 @@ loader does not expose `notice`.
 **Signature:**
 
 ```rust
-pub fn notice(&self) -> Option<HfNotice>
+pub fn notice(&self) -> Option<Notice>
 ```
 
-**Location:** `session.rs:104`
+**Location:** `session.rs:398`
 
 ---
 
@@ -3149,7 +5423,7 @@ Older loaders report `HF_LOAD_BOOT`.
 pub fn load_phase(&self) -> u32
 ```
 
-**Location:** `session.rs:119`
+**Location:** `session.rs:413`
 
 ---
 
@@ -3161,23 +5435,132 @@ pub fn load_phase(&self) -> u32
 Asks the map generator for room in its arrays, or reads the planned
 capacities.
 
-`want` asks for at least those capacities; `None` only reads. `have`
-is filled with the capacities planned and where each region lies in
-the block. Returns `true` on success, `false` when refused (too late,
-or a field over its limit) or when the loader is too old.
+`want` asks for at least those capacities; `None` only reads. Returns
+the capacities planned and where each region lies in the block, or
+`None` when refused (too late, or a field over its limit) or when the
+loader is too old.
 ```
 
 **Signature:**
 
 ```rust
-pub fn generation_capacity( &self, want: Option<&HfGenerationCapacity>, have: Option<&mut HfGenerationCapacity>, ) -> bool
+pub fn generation_capacity( &self, want: Option<&GenerationCapacity>, ) -> Option<GenerationCapacity>
 ```
 
-**Location:** `session.rs:138`
+**Location:** `session.rs:432`
 
 ---
 
 ## File: `hf_api/stats.rs`
+
+### STRUCT: `Stat`
+
+**Documentation:**
+
+```
+A stats field as the stats files and the launcher's schema name it
+(`get_stat`).
+```
+
+**Signature:**
+
+```rust
+pub struct Stat
+```
+
+**Location:** `stats.rs:14`
+
+---
+
+### FUNCTION: `new`
+
+**Documentation:**
+
+```
+A stats field of `kind` in `component`.
+```
+
+**Signature:**
+
+```rust
+pub fn new(kind: impl Into<String>, component: impl Into<String>) -> Self
+```
+
+**Location:** `stats.rs:33`
+
+---
+
+### FUNCTION: `resource`
+
+**Documentation:**
+
+```
+The entity resource.
+```
+
+**Signature:**
+
+```rust
+pub fn resource(mut self, resource: u64) -> Self
+```
+
+**Location:** `stats.rs:45`
+
+---
+
+### FUNCTION: `record`
+
+**Documentation:**
+
+```
+A row id, or a delta's settings index.
+```
+
+**Signature:**
+
+```rust
+pub fn record(mut self, record: i64) -> Self
+```
+
+**Location:** `stats.rs:51`
+
+---
+
+### FUNCTION: `offset`
+
+**Documentation:**
+
+```
+The field's offset.
+```
+
+**Signature:**
+
+```rust
+pub fn offset(mut self, offset: u32) -> Self
+```
+
+**Location:** `stats.rs:57`
+
+---
+
+### FUNCTION: `type_`
+
+**Documentation:**
+
+```
+`HF_TYPE_*`.
+```
+
+**Signature:**
+
+```rust
+pub fn type_(mut self, type_: u32) -> Self
+```
+
+**Location:** `stats.rs:63`
+
+---
 
 ### FUNCTION: `get_stat`
 
@@ -3194,10 +5577,10 @@ has not been read yet.
 **Signature:**
 
 ```rust
-pub fn get_stat(&self, stat: &HfStat) -> Option<HfLiveValue>
+pub fn get_stat(&self, stat: &Stat) -> Option<LiveValue>
 ```
 
-**Location:** `stats.rs:14`
+**Location:** `stats.rs:104`
 
 ---
 
@@ -3216,10 +5599,10 @@ change (or, with `HF_LIVE_BASE`, the base value). Returns
 **Signature:**
 
 ```rust
-pub fn set_stat(&self, stat: &HfStat, value: Option<&HfValue>, flags: u32) -> u32
+pub fn set_stat(&self, stat: &Stat, value: Option<Value>, flags: u32) -> u32
 ```
 
-**Location:** `stats.rs:30`
+**Location:** `stats.rs:122`
 
 ---
 
@@ -3237,7 +5620,7 @@ Whose stats the lobby plays with: `HF_STATS_HOST` or `HF_STATS_OWN`.
 pub fn stats_source(&self) -> u32
 ```
 
-**Location:** `stats.rs:45`
+**Location:** `stats.rs:142`
 
 ---
 
@@ -6631,19 +9014,23 @@ pub struct Content
 Adds a new weapon attachment (call from `hellforge_mod_init`, after the
 weapons it names).
 
-`attachment` is a zeroed [`HfAttachment`] whose `size` is set. Returns
-the new item's id (1 and up), or 0 on failure.
+Returns the new item's id (1 and up), or 0 on failure.
 
-Prefer [`Attachment`], which fills the struct and its strings for you.
+Prefer [`Attachment`], which fills the struct, its strings and its
+weapon array.
+
+# Safety
+`attachment` must be a zeroed `HfAttachment` whose `size` is set, and
+every pointer it sets must stay valid for the call.
 ```
 
 **Signature:**
 
 ```rust
-pub fn add_attachment(&self, attachment: &HfAttachment) -> u32
+pub unsafe fn add_attachment(&self, attachment: &HfAttachment) -> u32
 ```
 
-**Location:** `hf_customization.rs:33`
+**Location:** `hf_customization.rs:37`
 
 ---
 
@@ -6654,19 +9041,22 @@ pub fn add_attachment(&self, attachment: &HfAttachment) -> u32
 ```
 Adds a new pattern (call from `hellforge_mod_init`).
 
-`pattern` is a zeroed [`HfPattern`] whose `size` is set. Returns the
-pattern's id (1 and up), or 0 on failure.
+Returns the pattern's id (1 and up), or 0 on failure.
 
-Prefer [`Pattern`], which fills the struct and its arrays for you.
+Prefer [`Pattern`], which fills the struct, its strings and its arrays.
+
+# Safety
+`pattern` must be a zeroed `HfPattern` whose `size` is set, and every
+pointer it sets must stay valid for the call.
 ```
 
 **Signature:**
 
 ```rust
-pub fn add_pattern(&self, pattern: &HfPattern) -> u32
+pub unsafe fn add_pattern(&self, pattern: &HfPattern) -> u32
 ```
 
-**Location:** `hf_customization.rs:51`
+**Location:** `hf_customization.rs:58`
 
 ---
 
@@ -6691,7 +9081,7 @@ Attachment::new(0x73CA1B5E, "yourname/your_mod/drum", [rifle_id])
 pub struct Attachment
 ```
 
-**Location:** `hf_customization.rs:73`
+**Location:** `hf_customization.rs:80`
 
 ---
 
@@ -6710,7 +9100,7 @@ A copy of vanilla item `base`, offered on `weapons` (1 to 16 ids
 pub fn new(base: u32, name: impl Into<String>, weapons: impl IntoIterator<Item = u32>) -> Self
 ```
 
-**Location:** `hf_customization.rs:85`
+**Location:** `hf_customization.rs:92`
 
 ---
 
@@ -6729,7 +9119,7 @@ weapon's `attach_` joint; 0 keeps the base's.
 pub fn unit(mut self, resource: u64) -> Self
 ```
 
-**Location:** `hf_customization.rs:98`
+**Location:** `hf_customization.rs:105`
 
 ---
 
@@ -6747,7 +9137,7 @@ Its name in the armory; absent keeps the base's.
 pub fn name_text(mut self, text: impl Into<String>) -> Self
 ```
 
-**Location:** `hf_customization.rs:104`
+**Location:** `hf_customization.rs:111`
 
 ---
 
@@ -6765,7 +9155,7 @@ Its description in the armory; absent keeps the base's.
 pub fn description(mut self, text: impl Into<String>) -> Self
 ```
 
-**Location:** `hf_customization.rs:110`
+**Location:** `hf_customization.rs:117`
 
 ---
 
@@ -6786,7 +9176,7 @@ longer than 16, or a string has an interior NUL byte.
 pub fn register(&self, api: &HellForgeApi) -> u32
 ```
 
-**Location:** `hf_customization.rs:119`
+**Location:** `hf_customization.rs:126`
 
 ---
 
@@ -6811,7 +9201,7 @@ Pattern::new(0x8F739A74, "yourname/your_mod/tiger") // Forest Camo, a paint
 pub struct Pattern
 ```
 
-**Location:** `hf_customization.rs:176`
+**Location:** `hf_customization.rs:184`
 
 ---
 
@@ -6830,7 +9220,7 @@ default).
 pub fn new(base: u32, name: impl Into<String>) -> Self
 ```
 
-**Location:** `hf_customization.rs:190`
+**Location:** `hf_customization.rs:198`
 
 ---
 
@@ -6848,7 +9238,7 @@ Its name in the armory or hangar; absent keeps the base's.
 pub fn name_text(mut self, text: impl Into<String>) -> Self
 ```
 
-**Location:** `hf_customization.rs:204`
+**Location:** `hf_customization.rs:212`
 
 ---
 
@@ -6866,7 +9256,7 @@ A weapon pattern's description; absent keeps the base's.
 pub fn description(mut self, text: impl Into<String>) -> Self
 ```
 
-**Location:** `hf_customization.rs:210`
+**Location:** `hf_customization.rs:218`
 
 ---
 
@@ -6885,7 +9275,7 @@ A unit skin's pattern colour: a `pattern_lut` resource id
 pub fn pattern_lut(mut self, resource: u64) -> Self
 ```
 
-**Location:** `hf_customization.rs:217`
+**Location:** `hf_customization.rs:225`
 
 ---
 
@@ -6904,7 +9294,7 @@ Replaces one of the base's textures (`from`) with one of the mod's
 pub fn swap(mut self, from: u64, to: u64) -> Self
 ```
 
-**Location:** `hf_customization.rs:224`
+**Location:** `hf_customization.rs:232`
 
 ---
 
@@ -6922,7 +9312,7 @@ Replaces several of the base's textures at once.
 pub fn swaps(mut self, swaps: impl IntoIterator<Item = (u64, u64)>) -> Self
 ```
 
-**Location:** `hf_customization.rs:230`
+**Location:** `hf_customization.rs:238`
 
 ---
 
@@ -6940,7 +9330,7 @@ A swatch colour on its card, linear RGB.
 pub fn colour(mut self, colour: [f32
 ```
 
-**Location:** `hf_customization.rs:236`
+**Location:** `hf_customization.rs:244`
 
 ---
 
@@ -6958,7 +9348,7 @@ The swatch colours on its card (up to 8); absent keeps the base's.
 pub fn colours(mut self, colours: impl IntoIterator<Item = [f32
 ```
 
-**Location:** `hf_customization.rs:242`
+**Location:** `hf_customization.rs:250`
 
 ---
 
@@ -6977,7 +9367,7 @@ offering the base. Not read for unit skins.
 pub fn weapons(mut self, weapons: impl IntoIterator<Item = u32>) -> Self
 ```
 
-**Location:** `hf_customization.rs:249`
+**Location:** `hf_customization.rs:257`
 
 ---
 
@@ -6999,7 +9389,7 @@ interior NUL byte.
 pub fn register(&self, api: &HellForgeApi) -> u32
 ```
 
-**Location:** `hf_customization.rs:259`
+**Location:** `hf_customization.rs:267`
 
 ---
 
@@ -14268,6 +16658,78 @@ pub fn rpc_listen_message<M, F>(&self, priority: i32, callback: F) -> bool where
 
 ## File: `hf_overlay.rs`
 
+### STRUCT: `Point`
+
+**Documentation:**
+
+```
+A point in screen units.
+```
+
+**Signature:**
+
+```rust
+pub struct Point
+```
+
+**Location:** `hf_overlay.rs:23`
+
+---
+
+### FUNCTION: `new`
+
+**Documentation:**
+
+```
+A point at `x`, `y`.
+```
+
+**Signature:**
+
+```rust
+pub const fn new(x: f32, y: f32) -> Self
+```
+
+**Location:** `hf_overlay.rs:32`
+
+---
+
+### STRUCT: `Rect`
+
+**Documentation:**
+
+```
+A rectangle in screen units, from `(x0, y0)` to `(x1, y1)`.
+```
+
+**Signature:**
+
+```rust
+pub struct Rect
+```
+
+**Location:** `hf_overlay.rs:40`
+
+---
+
+### FUNCTION: `new`
+
+**Documentation:**
+
+```
+A rectangle with the given edges.
+```
+
+**Signature:**
+
+```rust
+pub const fn new(x0: f32, y0: f32, x1: f32, y1: f32) -> Self
+```
+
+**Location:** `hf_overlay.rs:53`
+
+---
+
 ### STRUCT: `Color`
 
 **Documentation:**
@@ -14282,7 +16744,7 @@ A colour as the C SDK's `HfColour`: `HF_RGBA(r, g, b, a)`.
 pub struct Color
 ```
 
-**Location:** `hf_overlay.rs:29`
+**Location:** `hf_overlay.rs:60`
 
 ---
 
@@ -14300,7 +16762,7 @@ An opaque colour.
 pub const fn rgb(r: u8, g: u8, b: u8) -> Self
 ```
 
-**Location:** `hf_overlay.rs:41`
+**Location:** `hf_overlay.rs:72`
 
 ---
 
@@ -14318,7 +16780,7 @@ A colour with an alpha channel.
 pub const fn rgba(r: u8, g: u8, b: u8, a: u8) -> Self
 ```
 
-**Location:** `hf_overlay.rs:46`
+**Location:** `hf_overlay.rs:77`
 
 ---
 
@@ -14336,7 +16798,7 @@ The raw `HF_FACE_*` value.
 pub const fn as_raw(self) -> u32
 ```
 
-**Location:** `hf_overlay.rs:82`
+**Location:** `hf_overlay.rs:113`
 
 ---
 
@@ -14354,7 +16816,7 @@ The raw `HF_ALIGN_*` value.
 pub const fn as_raw(self) -> u32
 ```
 
-**Location:** `hf_overlay.rs:100`
+**Location:** `hf_overlay.rs:131`
 
 ---
 
@@ -14372,28 +16834,7 @@ The mouse and keys for one frame, as the draw callback sees them.
 pub struct InputState
 ```
 
-**Location:** `hf_overlay.rs:111`
-
----
-
-### FUNCTION: `from_ffi`
-
-**Documentation:**
-
-```
-Converts a host `HfInput` into a safe [`InputState`].
-
-Only fields the host's `size` covers are read; the rest are defaults,
-so a newer Rust binding can run on an older host.
-```
-
-**Signature:**
-
-```rust
-pub fn from_ffi(input: &HfInput) -> Self
-```
-
-**Location:** `hf_overlay.rs:137`
+**Location:** `hf_overlay.rs:142`
 
 ---
 
@@ -14414,7 +16855,7 @@ that constructs it, and it does not outlive the callback's borrow.
 pub struct DrawingContext
 ```
 
-**Location:** `hf_overlay.rs:210`
+**Location:** `hf_overlay.rs:241`
 
 ---
 
@@ -14432,7 +16873,7 @@ The screen's width in units (1080 units high, width units wide).
 pub fn width(&self) -> f32
 ```
 
-**Location:** `hf_overlay.rs:250`
+**Location:** `hf_overlay.rs:281`
 
 ---
 
@@ -14450,7 +16891,7 @@ The screen's height in units (always 1080).
 pub fn height(&self) -> f32
 ```
 
-**Location:** `hf_overlay.rs:255`
+**Location:** `hf_overlay.rs:286`
 
 ---
 
@@ -14468,7 +16909,7 @@ Pixels per unit (the window's height / 1080).
 pub fn pixels(&self) -> f32
 ```
 
-**Location:** `hf_overlay.rs:261`
+**Location:** `hf_overlay.rs:292`
 
 ---
 
@@ -14486,7 +16927,7 @@ A rectangle, filled and optionally outlined.
 pub fn rect(&self, rect: Rect, fill: Color, outline: Option<Color>, thickness: f32)
 ```
 
-**Location:** `hf_overlay.rs:267`
+**Location:** `hf_overlay.rs:298`
 
 ---
 
@@ -14504,7 +16945,7 @@ An open (`closed = false`) or closed line through `points`.
 pub fn lines(&self, points: &[Point], colour: Color, thickness: f32, closed: bool)
 ```
 
-**Location:** `hf_overlay.rs:288`
+**Location:** `hf_overlay.rs:319`
 
 ---
 
@@ -14522,7 +16963,7 @@ A filled polygon; the host triangulates concave ones.
 pub fn polygon(&self, points: &[Point], fill: Color)
 ```
 
-**Location:** `hf_overlay.rs:306`
+**Location:** `hf_overlay.rs:337`
 
 ---
 
@@ -14540,7 +16981,7 @@ A circle, filled and optionally outlined.
 pub fn circle( &self, centre: Point, radius: f32, fill: Color, outline: Option<Color>, thickness: f32, )
 ```
 
-**Location:** `hf_overlay.rs:317`
+**Location:** `hf_overlay.rs:348`
 
 ---
 
@@ -14561,7 +17002,7 @@ byte or the host is too old for the call.
 pub fn text( &self, at: Point, text: &str, size: f32, face: Face, align: Align, colour: Color, ) -> f32
 ```
 
-**Location:** `hf_overlay.rs:338`
+**Location:** `hf_overlay.rs:369`
 
 ---
 
@@ -14579,7 +17020,7 @@ The width [`DrawingContext::text`] would use.
 pub fn text_width(&self, text: &str, size: f32, face: Face) -> f32
 ```
 
-**Location:** `hf_overlay.rs:369`
+**Location:** `hf_overlay.rs:400`
 
 ---
 
@@ -14600,7 +17041,7 @@ The picture lives until the returned [`Image`] is dropped.
 pub fn image_create(&self, width: u32, height: u32, rgba: &[u8]) -> Option<Image>
 ```
 
-**Location:** `hf_overlay.rs:387`
+**Location:** `hf_overlay.rs:418`
 
 ---
 
@@ -14621,7 +17062,7 @@ all of it.
 pub fn image(&self, image: &Image, box_: Rect, part: Option<Rect>, tint: Color)
 ```
 
-**Location:** `hf_overlay.rs:413`
+**Location:** `hf_overlay.rs:444`
 
 ---
 
@@ -14639,7 +17080,7 @@ Cuts drawing off outside `rect` until [`DrawingContext::clip_pop`].
 pub fn clip_push(&self, rect: Rect)
 ```
 
-**Location:** `hf_overlay.rs:425`
+**Location:** `hf_overlay.rs:456`
 
 ---
 
@@ -14657,7 +17098,7 @@ Ends the innermost [`DrawingContext::clip_push`].
 pub fn clip_pop(&self)
 ```
 
-**Location:** `hf_overlay.rs:436`
+**Location:** `hf_overlay.rs:467`
 
 ---
 
@@ -14676,7 +17117,7 @@ The game's frame as it was when the screen opened: dimmed (`0` none ..
 pub fn backdrop(&self, dim: f32, desaturate: f32, blur: f32)
 ```
 
-**Location:** `hf_overlay.rs:448`
+**Location:** `hf_overlay.rs:479`
 
 ---
 
@@ -14697,7 +17138,7 @@ hosts end at `backdrop`, so this does nothing there.
 pub fn hide_pointer(&self)
 ```
 
-**Location:** `hf_overlay.rs:463`
+**Location:** `hf_overlay.rs:494`
 
 ---
 
@@ -14718,7 +17159,7 @@ host's picture. It is not `Send`, so it cannot move to another thread.
 pub struct Image
 ```
 
-**Location:** `hf_overlay.rs:494`
+**Location:** `hf_overlay.rs:525`
 
 ---
 
@@ -14736,7 +17177,7 @@ Replaces all its pixels, or does nothing when `rgba` is too short.
 pub fn update(&mut self, rgba: &[u8])
 ```
 
-**Location:** `hf_overlay.rs:504`
+**Location:** `hf_overlay.rs:535`
 
 ---
 
@@ -14754,7 +17195,7 @@ The default [`ScreenOpened`]: does nothing.
 pub struct NoOpened
 ```
 
-**Location:** `hf_overlay.rs:578`
+**Location:** `hf_overlay.rs:609`
 
 ---
 
@@ -14772,7 +17213,7 @@ The default [`ScreenCanOpen`]: always allows.
 pub struct NoCanOpen
 ```
 
-**Location:** `hf_overlay.rs:586`
+**Location:** `hf_overlay.rs:617`
 
 ---
 
@@ -14790,7 +17231,7 @@ A screen to add: its name, key, flags and callbacks.
 pub struct ScreenSpec<D, O, C>
 ```
 
-**Location:** `hf_overlay.rs:595`
+**Location:** `hf_overlay.rs:626`
 
 ---
 
@@ -14811,7 +17252,7 @@ for none (open it with [`HellForgeApi::screen_show`]).
 pub fn new(name: impl Into<String>, key: u32, modal: bool, draw: D) -> Self
 ```
 
-**Location:** `hf_overlay.rs:612`
+**Location:** `hf_overlay.rs:643`
 
 ---
 
@@ -14829,7 +17270,7 @@ Called when the screen opens and after it closes.
 pub fn on_opened<F>(self, opened: F) -> ScreenSpec<D, F, C> where F: ScreenOpened,
 ```
 
-**Location:** `hf_overlay.rs:626`
+**Location:** `hf_overlay.rs:657`
 
 ---
 
@@ -14847,7 +17288,7 @@ Called when its key is pressed, to decide whether it may open.
 pub fn on_can_open<F>(self, can_open: F) -> ScreenSpec<D, O, F> where F: ScreenCanOpen,
 ```
 
-**Location:** `hf_overlay.rs:641`
+**Location:** `hf_overlay.rs:672`
 
 ---
 
@@ -14872,7 +17313,7 @@ than SDK 17, the name has an interior NUL byte, or the loader refuses it
 pub fn screen_add<D, O, C>(&self, screen: ScreenSpec<D, O, C>) -> Option<i32> where D: ScreenDraw + 'static, O: ScreenOpened + 'static, C: ScreenCanOpen + 'static,
 ```
 
-**Location:** `hf_overlay.rs:768`
+**Location:** `hf_overlay.rs:799`
 
 ---
 
@@ -14893,7 +17334,7 @@ Returns `true` when queued, `false` when the loader is older than SDK 17.
 pub fn screen_show(&self, screen: i32, open: bool) -> bool
 ```
 
-**Location:** `hf_overlay.rs:817`
+**Location:** `hf_overlay.rs:848`
 
 ---
 
